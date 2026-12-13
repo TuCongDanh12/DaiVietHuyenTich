@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,6 +7,8 @@ import {
   Download,
   LogIn,
   Plus,
+  RotateCcw,
+  Save,
   Search,
   ShieldCheck,
   Trash2,
@@ -32,6 +34,14 @@ import { ELEMENT_LABELS } from '../utils/cardHelpers';
 type TypeFilter = 'ALL' | 'CHARACTER' | 'EXTRA_CHARACTER' | 'SPELL_NORMAL' | 'EQUIP' | 'TRAP' | 'FIELD';
 type StarFilter = 'ALL' | '1-4' | '5-6' | '7+';
 
+function sameList(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
 export function DeckBuilderPage() {
   const navigate = useNavigate();
   const { user } = useAuthStore();
@@ -41,6 +51,7 @@ export function DeckBuilderPage() {
     setActiveDeckId,
     createBlankDeck,
     cloneDeck,
+    createDeckWithCards,
     updateDeck,
     deleteDeck,
     importDeckFromBase64,
@@ -51,6 +62,28 @@ export function DeckBuilderPage() {
 
   const allDecks = getAllDecks();
   const activeDeck = getActiveDeck();
+
+  const [draftName, setDraftName] = useState(activeDeck.name);
+  const [draftMainDeck, setDraftMainDeck] = useState<string[]>(activeDeck.mainDeck);
+  const [draftExtraDeck, setDraftExtraDeck] = useState<string[]>(activeDeck.extraDeck);
+  const lastDeckIdRef = useRef(activeDeck.id);
+
+  const hasUnsavedChanges = useMemo(
+    () =>
+      draftName.trim() !== activeDeck.name.trim() ||
+      !sameList(draftMainDeck, activeDeck.mainDeck) ||
+      !sameList(draftExtraDeck, activeDeck.extraDeck),
+    [draftName, draftMainDeck, draftExtraDeck, activeDeck],
+  );
+
+  useEffect(() => {
+    if (lastDeckIdRef.current !== activeDeck.id) {
+      lastDeckIdRef.current = activeDeck.id;
+      setDraftName(activeDeck.name);
+      setDraftMainDeck([...activeDeck.mainDeck]);
+      setDraftExtraDeck([...activeDeck.extraDeck]);
+    }
+  }, [activeDeck.id, activeDeck.name, activeDeck.mainDeck, activeDeck.extraDeck]);
 
   const [inspectedCard, setInspectedCard] = useState<CardDefinition | null>(ALL_OFFICIAL_CARDS[0] ?? null);
   const [searchText, setSearchText] = useState('');
@@ -64,17 +97,17 @@ export function DeckBuilderPage() {
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
   const validation = useMemo(
-    () => validateDeck(activeDeck.mainDeck, activeDeck.extraDeck),
-    [activeDeck.mainDeck, activeDeck.extraDeck],
+    () => validateDeck(draftMainDeck, draftExtraDeck),
+    [draftMainDeck, draftExtraDeck],
   );
 
-  // Copy counts per cardId in current deck
+  // Copy counts per cardId in current draft deck
   const copyCountMap = useMemo(() => {
     const map = new Map<string, number>();
-    for (const id of activeDeck.mainDeck) map.set(id, (map.get(id) ?? 0) + 1);
-    for (const id of activeDeck.extraDeck) map.set(id, (map.get(id) ?? 0) + 1);
+    for (const id of draftMainDeck) map.set(id, (map.get(id) ?? 0) + 1);
+    for (const id of draftExtraDeck) map.set(id, (map.get(id) ?? 0) + 1);
     return map;
-  }, [activeDeck.mainDeck, activeDeck.extraDeck]);
+  }, [draftMainDeck, draftExtraDeck]);
 
   // Deck composition stats
   const deckStats = useMemo(() => {
@@ -84,7 +117,7 @@ export function DeckBuilderPage() {
     let lv14 = 0;
     let lv56 = 0;
     let lv7plus = 0;
-    for (const id of activeDeck.mainDeck) {
+    for (const id of draftMainDeck) {
       const d = getCardDef(id);
       if (!d) continue;
       if (d.category === 'CHARACTER') {
@@ -97,7 +130,7 @@ export function DeckBuilderPage() {
       else if (d.category === 'TRAP') traps++;
     }
     return { chars, spells, traps, lv14, lv56, lv7plus };
-  }, [activeDeck.mainDeck]);
+  }, [draftMainDeck]);
 
   const filteredLibrary = useMemo(() => {
     const q = searchText.trim().toLowerCase();
@@ -130,15 +163,7 @@ export function DeckBuilderPage() {
     setTimeout(() => setFeedbackMsg(null), 2500);
   };
 
-  const ensureEditableDeck = () => {
-    if (!activeDeck.isStarter) return activeDeck;
-    const cloned = cloneDeck(activeDeck.id);
-    notify(`Đã nhân bản "${activeDeck.name}" để chỉnh sửa.`);
-    return cloned;
-  };
-
   const handleAddCard = (card: CardDefinition) => {
-    const targetDeck = ensureEditableDeck();
     const curCount = copyCountMap.get(card.id) ?? 0;
     if (curCount >= card.maxCopies) {
       notify(`"${card.name}" đã đạt giới hạn tối đa ${card.maxCopies} bản.`);
@@ -146,41 +171,81 @@ export function DeckBuilderPage() {
     }
 
     if (card.category === 'EXTRA_CHARACTER') {
-      if (targetDeck.extraDeck.length >= 15) {
+      if (draftExtraDeck.length >= 15) {
         notify('Huyền Giới tối đa 15 lá.');
         return;
       }
-      updateDeck(targetDeck.id, { extraDeck: [...targetDeck.extraDeck, card.id] });
+      setDraftExtraDeck((prev) => [...prev, card.id]);
     } else {
-      if (targetDeck.mainDeck.length >= 60) {
+      if (draftMainDeck.length >= 60) {
         notify('Chính Bộ tối đa 60 lá.');
         return;
       }
-      updateDeck(targetDeck.id, { mainDeck: [...targetDeck.mainDeck, card.id] });
+      setDraftMainDeck((prev) => [...prev, card.id]);
     }
   };
 
   const handleRemoveCard = (cardId: string, isExtra: boolean) => {
-    const targetDeck = ensureEditableDeck();
     if (isExtra) {
-      const idx = targetDeck.extraDeck.indexOf(cardId);
-      if (idx !== -1) {
-        const next = [...targetDeck.extraDeck];
+      setDraftExtraDeck((prev) => {
+        const idx = prev.indexOf(cardId);
+        if (idx === -1) return prev;
+        const next = [...prev];
         next.splice(idx, 1);
-        updateDeck(targetDeck.id, { extraDeck: next });
-      }
+        return next;
+      });
     } else {
-      const idx = targetDeck.mainDeck.indexOf(cardId);
-      if (idx !== -1) {
-        const next = [...targetDeck.mainDeck];
+      setDraftMainDeck((prev) => {
+        const idx = prev.indexOf(cardId);
+        if (idx === -1) return prev;
+        const next = [...prev];
         next.splice(idx, 1);
-        updateDeck(targetDeck.id, { mainDeck: next });
-      }
+        return next;
+      });
     }
   };
 
+  const handleSaveDeck = () => {
+    const rawName = draftName.trim().slice(0, 40);
+    if (activeDeck.isStarter) {
+      const finalName =
+        !rawName || rawName === activeDeck.name ? `${activeDeck.name} (Tự Tạo)` : rawName;
+      const saved = createDeckWithCards({
+        name: finalName,
+        mainDeck: draftMainDeck,
+        extraDeck: draftExtraDeck,
+      });
+      setDraftName(saved.name);
+      notify(`Đã lưu bộ bài mới "${saved.name}"!`);
+    } else {
+      const finalName = rawName || activeDeck.name || 'Bộ Bài Tự Tạo';
+      updateDeck(
+        activeDeck.id,
+        {
+          name: finalName,
+          mainDeck: draftMainDeck,
+          extraDeck: draftExtraDeck,
+        },
+        true,
+      );
+      setDraftName(finalName);
+      notify(`Đã lưu cập nhật bộ bài "${finalName}"!`);
+    }
+  };
+
+  const handleDiscardDraft = () => {
+    setDraftName(activeDeck.name);
+    setDraftMainDeck([...activeDeck.mainDeck]);
+    setDraftExtraDeck([...activeDeck.extraDeck]);
+    notify('Đã hoàn tác về bản đã lưu gần nhất.');
+  };
+
   const handleExportBase64 = async () => {
-    const code = encodeDeckBase64(activeDeck);
+    const code = encodeDeckBase64({
+      name: draftName,
+      mainDeck: draftMainDeck,
+      extraDeck: draftExtraDeck,
+    });
     try {
       await navigator.clipboard.writeText(code);
       notify('Đã sao chép mã bộ bài (Base64) vào clipboard!');
@@ -202,15 +267,15 @@ export function DeckBuilderPage() {
 
   const groupedMain = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const id of activeDeck.mainDeck) counts.set(id, (counts.get(id) ?? 0) + 1);
+    for (const id of draftMainDeck) counts.set(id, (counts.get(id) ?? 0) + 1);
     return Array.from(counts.entries());
-  }, [activeDeck.mainDeck]);
+  }, [draftMainDeck]);
 
   const groupedExtra = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const id of activeDeck.extraDeck) counts.set(id, (counts.get(id) ?? 0) + 1);
+    for (const id of draftExtraDeck) counts.set(id, (counts.get(id) ?? 0) + 1);
     return Array.from(counts.entries());
-  }, [activeDeck.extraDeck]);
+  }, [draftExtraDeck]);
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#0b0908] text-amber-50">
@@ -332,14 +397,43 @@ export function DeckBuilderPage() {
             )}
           </div>
 
-          {!activeDeck.isStarter && (
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="text"
-              value={activeDeck.name}
-              onChange={(e) => updateDeck(activeDeck.id, { name: e.target.value })}
-              className="px-2.5 py-1 rounded-lg bg-black/40 border border-amber-500/20 text-xs font-bold text-amber-100 focus:outline-none focus:border-amber-400"
+              value={draftName}
+              onChange={(e) => setDraftName(e.target.value)}
+              className="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-black/40 border border-amber-500/25 text-xs font-bold text-amber-100 focus:outline-none focus:border-amber-400"
               placeholder="Tên bộ bài..."
             />
+            {hasUnsavedChanges && (
+              <button
+                onClick={handleDiscardDraft}
+                title="Hủy thay đổi chưa lưu"
+                className="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/25 text-xs font-semibold text-amber-200 flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Hoàn Tác
+              </button>
+            )}
+            <button
+              onClick={handleSaveDeck}
+              disabled={!hasUnsavedChanges}
+              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition ${
+                hasUnsavedChanges
+                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-stone-950 shadow-lg ring-2 ring-emerald-400/50 cursor-pointer'
+                  : 'bg-stone-800/80 text-amber-200/45 border border-amber-500/15 cursor-not-allowed'
+              }`}
+            >
+              <Save className="w-3.5 h-3.5" />
+              {hasUnsavedChanges ? 'Lưu Bộ Bài' : 'Đã Lưu'}
+            </button>
+          </div>
+
+          {hasUnsavedChanges && (
+            <div className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 font-semibold">
+              {activeDeck.isStarter
+                ? 'Đang chỉnh sửa bản nháp từ bộ mẫu — chỉ khi bấm "Lưu Bộ Bài" mới lưu thành bộ bài của bạn.'
+                : 'Có thay đổi chưa lưu — chỉ khi bấm "Lưu Bộ Bài" bộ bài mới được cập nhật.'}
+            </div>
           )}
 
           {showImportBox && (
@@ -382,7 +476,7 @@ export function DeckBuilderPage() {
               )}
             </div>
             <span className="font-mono font-bold shrink-0 ml-2">
-              {activeDeck.mainDeck.length}/40-60 | EX {activeDeck.extraDeck.length}/15
+              {draftMainDeck.length}/40-60 | EX {draftExtraDeck.length}/15
             </span>
           </div>
 
@@ -418,7 +512,7 @@ export function DeckBuilderPage() {
           <div className="flex-1 overflow-y-auto space-y-3 pr-1">
             <div>
               <div className="flex items-center justify-between text-xs font-bold text-amber-300 mb-1.5">
-                <span>Chính Bộ ({activeDeck.mainDeck.length} lá)</span>
+                <span>Chính Bộ ({draftMainDeck.length} lá)</span>
                 <span className="text-[10px] font-normal text-amber-200/60">Chuột phải để gỡ nhanh</span>
               </div>
               {groupedMain.length === 0 ? (
@@ -448,7 +542,7 @@ export function DeckBuilderPage() {
 
             <div>
               <div className="text-xs font-bold text-purple-300 mb-1.5">
-                Huyền Giới / Extra Deck ({activeDeck.extraDeck.length}/15)
+                Huyền Giới / Extra Deck ({draftExtraDeck.length}/15)
               </div>
               {groupedExtra.length === 0 ? (
                 <div className="p-3 rounded-xl border border-dashed border-purple-500/25 text-center text-xs text-purple-200/45">

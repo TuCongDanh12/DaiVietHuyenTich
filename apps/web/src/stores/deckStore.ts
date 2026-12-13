@@ -118,7 +118,12 @@ interface DeckStoreState {
   getActiveDeck: () => DeckList & { isStarter: boolean };
   createBlankDeck: (name?: string) => DeckList;
   cloneDeck: (sourceId: string) => DeckList;
-  updateDeck: (id: string, patch: Partial<Pick<DeckList, 'name' | 'mainDeck' | 'extraDeck'>>) => void;
+  createDeckWithCards: (input: { name: string; mainDeck: string[]; extraDeck: string[] }) => DeckList;
+  updateDeck: (
+    id: string,
+    patch: Partial<Pick<DeckList, 'name' | 'mainDeck' | 'extraDeck'>>,
+    immediate?: boolean,
+  ) => void;
   deleteDeck: (id: string) => void;
   importDeckFromBase64: (code: string) => { ok: boolean; error?: string; deck?: DeckList };
 }
@@ -262,14 +267,37 @@ export const useDeckStore = create<DeckStoreState>((set, get) => ({
     return newDeck;
   },
 
-  updateDeck: (id, patch) => {
+  createDeckWithCards: ({ name, mainDeck, extraDeck }) => {
+    const { authUsername, customDecks, syncNow } = get();
+    const newDeck: DeckList = {
+      id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name: name.trim().slice(0, 40) || 'Bộ Bài Tự Tạo',
+      mainDeck: [...mainDeck],
+      extraDeck: [...extraDeck],
+      updatedAt: Date.now(),
+    };
+    const next = [newDeck, ...customDecks];
+    persistDecks(authUsername, next, newDeck.id);
+    set({ customDecks: next, activeDeckId: newDeck.id });
+    if (get().authToken) void syncNow();
+    return newDeck;
+  },
+
+  updateDeck: (id, patch, immediate = false) => {
     const { authUsername, customDecks, activeDeckId, syncNow } = get();
     const next = customDecks.map((d) =>
       d.id === id ? { ...d, ...patch, updatedAt: Date.now() } : d,
     );
     persistDecks(authUsername, next, activeDeckId);
     set({ customDecks: next });
-    if (get().authToken) scheduleCloudSync(syncNow);
+    if (get().authToken) {
+      if (immediate) {
+        if (syncDebounce) clearTimeout(syncDebounce);
+        void syncNow();
+      } else {
+        scheduleCloudSync(syncNow);
+      }
+    }
   },
 
   deleteDeck: (id) => {
