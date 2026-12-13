@@ -2,14 +2,14 @@
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     background-color: #0b0908;
     color: #fef3c7;
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+    font-family: 'Playfair Display', 'Be Vietnam Pro', Georgia, serif;
   }
 }
 

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bot, Layers, PlusCircle, Swords, Users } from 'lucide-react';
+import { BookOpen, Bot, Flame, Layers, MousePointerClick, PlusCircle, Shield, Swords, Users } from 'lucide-react';
 import { ALL_OFFICIAL_CARDS } from '@dvht/shared-engine';
 import { DongSonBackdrop } from '../components/DongSonBackdrop';
+import { HowToPlayModal } from '../components/modals/HowToPlayModal';
 import { useDeckStore } from '../stores/deckStore';
 
 export function HomePage() {
@@ -14,6 +15,7 @@ export function HomePage() {
     () => sessionStorage.getItem('dvht_display_name') || 'Kỳ Thủ Đại Việt',
   );
   const [joinCode, setJoinCode] = useState('');
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const saveName = (name: string) => {
     const clean = name.trim() || 'Kỳ Thủ Đại Việt';
@@ -40,8 +42,17 @@ export function HomePage() {
       <div className="relative z-10 w-full max-w-5xl space-y-8">
         {/* Hero Header */}
         <header className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-semibold text-amber-300 tracking-wider uppercase">
-            <span>Mở khóa sẵn 100% — {ALL_OFFICIAL_CARDS.length} Lá Bài Huyền Sử Việt Nam</span>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-semibold text-amber-300 tracking-wider uppercase">
+              <span>Mở khóa sẵn 100% — {ALL_OFFICIAL_CARDS.length} Lá Bài Huyền Sử Việt Nam</span>
+            </div>
+            <button
+              onClick={() => setGuideOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-xs font-bold text-sky-200 cursor-pointer transition shadow"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              Hướng Dẫn Tân Thủ
+            </button>
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 drop-shadow-[0_2px_12px_rgba(245,158,11,0.3)]">
             ĐẠI VIỆT HUYỀN TÍCH
@@ -172,7 +183,67 @@ export function HomePage() {
             </button>
           </div>
         </div>
+
+        {/* New Player Quick Guide */}
+        <section className="p-5 rounded-2xl bg-[#140e0b]/90 border border-amber-500/25 backdrop-blur-md shadow-xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-amber-200">Hướng Dẫn Chơi Nhanh Cho Người Mới</h2>
+                <p className="text-xs text-amber-100/65">
+                  Khởi đầu 8.000 LP · Triệu hồi Nhân Vật · Kéo mũi tên để Tấn Công hoặc Đổi Tư Thế
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => setGuideOpen(true)}
+              className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-200 cursor-pointer transition shrink-0"
+            >
+              Xem Hướng Dẫn Chi Tiết →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-black/40 border border-amber-500/20 space-y-1">
+              <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                <MousePointerClick className="w-4 h-4" /> 1. Ra Bài &amp; Đọc Hiệu Ứng
+              </div>
+              <p className="text-amber-100/75 leading-relaxed">
+                Click lá bài để đọc và ghim thông tin. Quân 1–4★ ra thẳng; 5–6★ hiến tế 1 quân; 7★+ hiến tế 2 quân.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-black/40 border border-rose-500/20 space-y-1">
+              <div className="font-bold text-rose-300 flex items-center gap-1.5">
+                <Swords className="w-4 h-4" /> 2. Kéo Chuột Tấn Công
+              </div>
+              <p className="text-amber-100/75 leading-relaxed">
+                Từ lượt 2, nhấn giữ quân của bạn kéo mũi tên đỏ vào bài địch (hoặc thanh LP địch khi trống sân) để đánh.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-black/40 border border-sky-500/20 space-y-1">
+              <div className="font-bold text-sky-300 flex items-center gap-1.5">
+                <Shield className="w-4 h-4" /> 3. Đổi Thủ &amp; Đặt Úp Bẫy
+              </div>
+              <p className="text-amber-100/75 leading-relaxed">
+                Kéo quân thế Công xuống dưới để xoay ngang sang Thủ. Đặt Úp Bẫy / Phép Tức Thời để phản kích địch.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/20 space-y-1">
+              <div className="font-bold text-emerald-300 flex items-center gap-1.5">
+                <Flame className="w-4 h-4" /> 4. Ngũ Hành Khắc Chế
+              </div>
+              <p className="text-amber-100/75 leading-relaxed">
+                Kim → Mộc → Thổ → Thủy → Hỏa → Kim (+200 ATK). Thần ↔ Ma khi giao chiến nhận +300 ATK.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
+
+      <HowToPlayModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }

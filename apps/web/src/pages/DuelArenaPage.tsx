@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Flag,
+  HelpCircle,
   Lock,
   Shield,
   Skull,
@@ -36,6 +37,7 @@ import {
   GraveyardModal,
   TributeModal,
 } from '../components/modals/DuelModals';
+import { HowToPlayModal } from '../components/modals/HowToPlayModal';
 import { useDeckStore } from '../stores/deckStore';
 import { useMatchStore } from '../stores/matchStore';
 
@@ -160,6 +162,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
     setFaceDown: boolean;
   } | null>(null);
   const [gyModal, setGyModal] = useState<{ title: string; ids: string[] } | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [muted, setMuted] = useState(soundEngine.muted);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const justDraggedRef = useRef(false);
@@ -546,6 +549,13 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
             </span>
           )}
 
+          <button
+            onClick={() => setGuideOpen(true)}
+            className="p-1.5 rounded-lg bg-sky-900/60 hover:bg-sky-800 border border-sky-500/35 text-sky-200 cursor-pointer"
+            title="Hướng dẫn chơi"
+          >
+            <HelpCircle className="w-4 h-4" />
+          </button>
           <button
             onClick={() => {
               soundEngine.muted = !muted;
@@ -1368,6 +1378,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
           navigate('/');
         }}
       />
+      <HowToPlayModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }
