@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/web",
+  "outputDirectory": "apps/web/dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|cards/|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

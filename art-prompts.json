@@ -1,0 +1,1146 @@
+[
+  {
+    "id": "CHAR_001",
+    "name": "Lạc Long Quân",
+    "rarity": "SSR",
+    "category": "CHARACTER",
+    "filename": "CHAR_001.webp",
+    "prompt": "Lac Long Quan, majestic Vietnamese Dragon King deity emerging from ocean waves, golden dragon crown and armor, glowing cyan water aura, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_002",
+    "name": "Âu Cơ",
+    "rarity": "SSR",
+    "category": "CHARACTER",
+    "filename": "CHAR_002.webp",
+    "prompt": "Au Co, ethereal Vietnamese Fairy Queen on misty mountain clouds, flowing emerald and gold silk robes, lotus halo, phoenix feather crown, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_003",
+    "name": "Sơn Tinh",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_003.webp",
+    "prompt": "Son Tinh Mountain God, heroic armored Vietnamese deity standing on rising stone peaks, glowing amber earth runes, commanding mountains, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_004",
+    "name": "Thánh Gióng",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_004.webp",
+    "prompt": "Thanh Giong Saint Giong, towering young Vietnamese warrior in gleaming golden armor wielding uprooted glowing bamboo and iron club, fiery metal aura, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_005",
+    "name": "Chử Đồng Tử",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_005.webp",
+    "prompt": "Chu Dong Tu, serene Vietnamese immortal mystic holding a glowing bamboo staff and conical hat, golden earth energy swirling over river marsh, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_006",
+    "name": "Tiên Dung Công Chúa",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_006.webp",
+    "prompt": "Princess Tien Dung, noble Vietnamese princess in royal azure and gold brocade robes on a floating lotus pavilion over shimmering water, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_007",
+    "name": "Mẫu Liễu Hạnh",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_007.webp",
+    "prompt": "Mau Lieu Hanh, supreme Vietnamese Mother Goddess in imperial scarlet and gold ceremonial robes, radiant divine aura, floating spiritual lanterns, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_008",
+    "name": "Thần Kim Quy",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_008.webp",
+    "prompt": "Than Kim Quy, colossal sacred golden tortoise spirit rising from emerald lake waters with ancient bronze drum patterns on its glowing shell, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_009",
+    "name": "Ngọc Hoàng Thượng Đế",
+    "rarity": "SSR",
+    "category": "CHARACTER",
+    "filename": "CHAR_009.webp",
+    "prompt": "Ngoc Hoang Jade Emperor seated on celestial dragon throne amidst heavenly golden clouds, imperial jade crown, radiant divine authority, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_010",
+    "name": "Thiên Lôi",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_010.webp",
+    "prompt": "Thien Loi Thunder God, fierce winged celestial warrior wielding giant lightning hammer and glowing thunderbolts amidst dark storm clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_011",
+    "name": "Nam Tào",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_011.webp",
+    "prompt": "Nam Tao Deity of Life, dignified heavenly official in luminous white and gold robes holding glowing scroll of life, constellation halo, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_012",
+    "name": "Bắc Đẩu",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_012.webp",
+    "prompt": "Bac Dau Deity of Fate, stern heavenly judge in dark indigo and gold starry robes holding glowing black ledger of death and crimson brush, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_013",
+    "name": "Hùng Vương Thứ Nhất",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_013.webp",
+    "prompt": "First Hung King, sovereign ancient Vietnamese king in Lac Viet bronze armor with feathered crown and Dong Son bronze drum aura, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_014",
+    "name": "An Dương Vương",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_014.webp",
+    "prompt": "King An Duong Vuong standing atop Co Loa spiral fortress walls, bronze royal armor, commanding stance with glowing golden crossbow sigil, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_015",
+    "name": "Trưng Trắc",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_015.webp",
+    "prompt": "Trung Trac, fierce Vietnamese warrior queen riding an armored war elephant with crimson silk cape and raised golden sword, blazing battle banner, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_016",
+    "name": "Trưng Nhị",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_016.webp",
+    "prompt": "Trung Nhi, valiant Vietnamese female general wielding dual curved swords in crimson and gold battle armor amidst fiery battle sparks, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_017",
+    "name": "Bà Triệu",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_017.webp",
+    "prompt": "Lady Trieu Ba Trieu, heroic Vietnamese female commander in golden armor riding a majestic white elephant holding shining silver spear, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_018",
+    "name": "Lý Nam Đế",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_018.webp",
+    "prompt": "Emperor Ly Nam De in royal golden dragon robe holding imperial seal of Van Xuan, fiery dawn background, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_019",
+    "name": "Triệu Quang Phục",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_019.webp",
+    "prompt": "Trieu Quang Phuc, stealthy Vietnamese general in dark blue marsh armor on wooden skiff through misty reeds, glowing silver blade, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_020",
+    "name": "Ngô Quyền",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_020.webp",
+    "prompt": "Ngo Quyen commanding war fleet on stormy Bach Dang river with sharpened iron-tipped stakes rising from turbulent waters, golden armor, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_021",
+    "name": "Đinh Bộ Lĩnh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_021.webp",
+    "prompt": "Dinh Bo Linh as mighty young conqueror holding reed banner transformed into golden imperial standard atop limestone peaks of Hoa Lu, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_022",
+    "name": "Lê Hoàn",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_022.webp",
+    "prompt": "Emperor Le Hoan in blazing crimson dragon armor wielding broadsword on fortress ramparts overlooking burning enemy ships, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_023",
+    "name": "Lý Thường Kiệt",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_023.webp",
+    "prompt": "General Ly Thuong Kiet in silver and gold armor raising shining sword under glowing golden calligraphy of Nam Quoc Son Ha over river mist, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_024",
+    "name": "Trần Hưng Đạo",
+    "rarity": "SSR",
+    "category": "CHARACTER",
+    "filename": "CHAR_024.webp",
+    "prompt": "Tran Hung Dao Supreme Commander in ornate golden-bronze Tran dynasty armor pointing battle sword, glowing dragon spirit behind him, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_025",
+    "name": "Phạm Ngũ Lão",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_025.webp",
+    "prompt": "General Pham Ngu Lao holding massive horizontal halberd spear amidst swirling red battle aura and Tran dynasty banners, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_026",
+    "name": "Trần Quốc Toản",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_026.webp",
+    "prompt": "Young noble hero Tran Quoc Toan raising embroidered six-character crimson war banner with blazing determination, crushing orange in fist, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_027",
+    "name": "Yết Kiêu",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_027.webp",
+    "prompt": "Yet Kieu agile Vietnamese naval diver warrior underwater holding iron chisel and dagger beneath enemy warships, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_028",
+    "name": "Dã Tượng",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_028.webp",
+    "prompt": "Da Tuong stalwart Vietnamese war elephant commander raising heavy bronze shield in front of armored elephant, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_029",
+    "name": "Lê Lợi",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_029.webp",
+    "prompt": "Le Loi Lam Son King in golden battle armor lifting radiant Heaven Will sword over misty mountains, golden dragon light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_030",
+    "name": "Quang Trung",
+    "rarity": "SSR",
+    "category": "CHARACTER",
+    "filename": "CHAR_030.webp",
+    "prompt": "Emperor Quang Trung Nguyen Hue in crimson battle cloak charging forward on war elephant amidst flaming battle smoke of Ngoc Hoi Dong Da, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_031",
+    "name": "Nguyễn Trãi",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_031.webp",
+    "prompt": "Nguyen Trai wise Vietnamese strategist scholar in emerald scholar robes holding glowing parchment scroll and calligraphy brush, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_032",
+    "name": "Nguyễn Bỉnh Khiêm",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_032.webp",
+    "prompt": "Trang Trinh Nguyen Binh Khiem sage gazing into celestial astrolabe and glowing future visions under ancient pine tree, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_033",
+    "name": "Trạng Quỳnh",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_033.webp",
+    "prompt": "Trang Quynh clever Vietnamese folk scholar smiling playfully with bamboo fan and inkstone, whimsical golden sparkles, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_034",
+    "name": "Trạng Lường",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_034.webp",
+    "prompt": "Trang Luong Luong The Vinh mathematician holding wooden abacus and glowing geometric runes in ancient study, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_035",
+    "name": "Chu Văn An",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_035.webp",
+    "prompt": "Chu Van An venerable Vietnamese grand teacher holding the Crimson Seven-Execution Petition scroll with righteous emerald light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_036",
+    "name": "Hải Thượng Lãn Ông",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_036.webp",
+    "prompt": "Hai Thuong Lan Ong master physician compounding glowing medicinal herbs with jade mortar in serene misty forest, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_037",
+    "name": "Cao Lỗ",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_037.webp",
+    "prompt": "Cao Lo master weaponsmith forging intricate golden repeating crossbow on glowing anvil, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_038",
+    "name": "Thiền Sư Từ Đạo Hạnh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_038.webp",
+    "prompt": "Zen Master Tu Dao Hanh meditating above lotus pedestal with floating prayer beads and golden reincarnation wheel, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_039",
+    "name": "Nguyễn Minh Không",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_039.webp",
+    "prompt": "Zen Master Nguyen Minh Khong chanting beside giant glowing bronze temple bell, golden light banishing dark shadows, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_040",
+    "name": "Bùi Thị Xuân",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_040.webp",
+    "prompt": "Female General Bui Thi Xuan in crimson Tay Son armor commanding armored war elephants with flaming sword, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_041",
+    "name": "Công Chúa Huyền Trân",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_041.webp",
+    "prompt": "Princess Huyen Tran in royal azure Tran dynasty silk dress aboard diplomatic ship sailing across calm sea, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_042",
+    "name": "Hồ Xuân Hương",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_042.webp",
+    "prompt": "Poetess Ho Xuan Huong in elegant violet ao tu than holding glowing ink brush writing fiery Nom poetry, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_043",
+    "name": "Thạch Sanh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_043.webp",
+    "prompt": "Thach Sanh muscular Vietnamese folk hero wielding broad battle axe and carrying magical wooden lute beneath banyan tree, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_044",
+    "name": "Cô Tấm",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_044.webp",
+    "prompt": "Co Tam gentle Vietnamese maiden emerging from glowing golden persimmon fruit with golden oriole bird hovering, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_045",
+    "name": "Sọ Dừa",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_045.webp",
+    "prompt": "So Dua mystical coconut spirit cracking open with radiant golden light revealing handsome scholar inside, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_046",
+    "name": "Mai An Tiêm",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_046.webp",
+    "prompt": "Mai An Tiem sturdy Vietnamese islander tending glowing emerald and crimson watermelons on sunny desert shore, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_047",
+    "name": "Lang Liêu",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_047.webp",
+    "prompt": "Prince Lang Lieu offering glowing square Banh Chung and round Banh Day wrapped in emerald dong leaves, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_048",
+    "name": "Chú Cuội",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_048.webp",
+    "prompt": "Chu Cuoi sitting beneath glowing banyan tree roots rising toward full golden moon, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_049",
+    "name": "Chị Hằng",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_049.webp",
+    "prompt": "Chi Hang Moon Goddess floating in luminous silver silk robes holding glowing jade rabbit amidst moonlit clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_050",
+    "name": "Thằng Bờm",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_050.webp",
+    "prompt": "Thang Bom cheerful village boy grinning while waving woven palm fan and holding sticky rice ball, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_051",
+    "name": "Ông Bụt",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_051.webp",
+    "prompt": "Ong But benevolent white-bearded Vietnamese fairy elder materializing from golden lotus mist holding glowing horsetail whisk, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_052",
+    "name": "Anh Khoai",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_052.webp",
+    "prompt": "Anh Khoai honest peasant holding glowing hundred-knot golden bamboo staff binding dark silhouette, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_053",
+    "name": "Người Em (Cây Khế)",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_053.webp",
+    "prompt": "Kind younger brother standing under lush starfruit tree holding cloth three-span bag with golden starfruits, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_054",
+    "name": "Chàng Trương Chi",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_054.webp",
+    "prompt": "Truong Chi melancholic fisherman playing bamboo flute in wooden boat on misty twilight river, glowing crystal tear, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_055",
+    "name": "Mỵ Châu",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_055.webp",
+    "prompt": "Princess My Chau in sorrowful white and gold silk cloak with glowing white goose feathers drifting in ocean wind, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_056",
+    "name": "Trọng Thủy",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_056.webp",
+    "prompt": "Trong Thuy cunning spy prince in dark blue robe secretly swapping glowing golden crossbow trigger in shadow, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_057",
+    "name": "Lục Vân Tiên",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_057.webp",
+    "prompt": "Luc Van Tien gallant scholar warrior wielding glowing wooden staff deflecting bandits beneath moonlight, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_058",
+    "name": "Kiều Nguyệt Nga",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_058.webp",
+    "prompt": "Kieu Nguyet Nga graceful maiden holding painted portrait scroll beside tranquil lantern-lit river, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_059",
+    "name": "Thúy Kiều",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_059.webp",
+    "prompt": "Thuy Kieu tragic beauty plucking antique four-stringed lute under weeping willow, silver moonbeams, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_060",
+    "name": "Từ Hải",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_060.webp",
+    "prompt": "Tu Hai towering rebel warlord standing unyielding in golden-crimson armor amidst arrow storm, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_061",
+    "name": "Chí Phèo",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_061.webp",
+    "prompt": "Chi Pheo scarred wild village brawler holding chipped ceramic wine bottle and sharp blade under fiery twilight, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_062",
+    "name": "Thị Nở",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_062.webp",
+    "prompt": "Thi No humble country woman carrying steaming bowl of onion rice porridge glowing with warm golden light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_063",
+    "name": "Lão Hạc",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_063.webp",
+    "prompt": "Lao Hac frail kind old peasant beside faithful yellow dog under rustic thatched cottage, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_064",
+    "name": "Cậu Vàng",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_064.webp",
+    "prompt": "Cau Vang loyal golden Vietnamese dog leaping forward courageously with protective earth aura, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_065",
+    "name": "Chị Dậu",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_065.webp",
+    "prompt": "Chi Dau fierce Vietnamese village mother breaking free with blazing aura of righteous fury against dark oppressors, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_066",
+    "name": "Xuân Tóc Đỏ",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_066.webp",
+    "prompt": "Xuan Toc Do flashy 1930s gentleman in white tuxedo tossing golden lucky coin with roguish grin, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_067",
+    "name": "Ngựa Sắt Phù Đổng",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_067.webp",
+    "prompt": "Iron Warhorse of Phu Dong mechanical spirit stallion forged of glowing dark steel breathing golden fire, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_068",
+    "name": "Voi Chín Ngà",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_068.webp",
+    "prompt": "Nine-Tusked Sacred Elephant towering armored beast with nine gleaming ivory tusks and amber stone runes, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_069",
+    "name": "Gà Chín Cựa",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_069.webp",
+    "prompt": "Nine-Spurred Fire Rooster radiant crimson and gold plumed spirit bird crowing dawn light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_070",
+    "name": "Ngựa Chín Hồng Mao",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_070.webp",
+    "prompt": "Nine-Maned Crimson Steed swift spirit horse galloping over emerald forest canopy trailing nine flaming red manes, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_071",
+    "name": "Chim Ăn Khế",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_071.webp",
+    "prompt": "Giant Golden Phoenix Bird of Starfruit carrying treasure sack across golden island sky, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_072",
+    "name": "Cóc Kiện Trời",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_072.webp",
+    "prompt": "Tiny heroic toad wearing miniature bronze armor banging celestial rain drum amidst storm clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_073",
+    "name": "Cá Chép Hóa Rồng",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_073.webp",
+    "prompt": "Luminous golden-blue koi carp leaping through roaring waterfall dragon gate transforming into golden dragon, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_074",
+    "name": "Trâu Vàng (Kim Ngưu)",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_074.webp",
+    "prompt": "Golden Buffalo Kim Nguu colossal gleaming gold ox standing beside misty West Lake, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_075",
+    "name": "Thủy Tinh",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_075.webp",
+    "prompt": "Thuy Tinh Sea God wrathful dark-armored deity summoning colossal tsunami waves and sea serpents, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_076",
+    "name": "Ngư Tinh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_076.webp",
+    "prompt": "Ngu Tinh monstrous abyssal dragon-fish leviathan with glowing red eyes rising from dark ocean whirlpool, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_077",
+    "name": "Hồ Tinh (Cáo 9 Đuôi)",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_077.webp",
+    "prompt": "Ho Tinh Nine-Tailed Demon Fox spirit in dark purple illusion mist with nine glowing spectral tails, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_078",
+    "name": "Mộc Tinh (Xương Cuồng)",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_078.webp",
+    "prompt": "Moc Tinh Xuong Cuong towering ancient cursed ironwood tree monster with glowing violet eyes and grasping roots, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_079",
+    "name": "Chằn Tinh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_079.webp",
+    "prompt": "Chan Tinh ferocious giant horned serpent demon coiled around ruined stone shrine amidst dark fog, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_080",
+    "name": "Đại Bàng Tinh",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_080.webp",
+    "prompt": "Dai Bang Tinh gigantic shadow-feathered demon eagle with fiery talons swooping through dark canyon, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_081",
+    "name": "Ma Da",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_081.webp",
+    "prompt": "Ma Da eerie river ghost emerging from dark muddy ripples with shadowy grasping hands, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_082",
+    "name": "Ma Trơi",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_082.webp",
+    "prompt": "Ma Troi floating spectral blue-green will-o-wisp skull flames drifting over dark marshland, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_083",
+    "name": "Ma Xó",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_083.webp",
+    "prompt": "Ma Xo shadowy hunched goblin phantom lurking in dark corner with glowing purple eyes, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_084",
+    "name": "Quỷ Nhập Tràng",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_084.webp",
+    "prompt": "Quy Nhap Trang undead corpse rising in tattered funeral shroud surrounded by violet necromantic lightning, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_085",
+    "name": "Ông Ba Bị",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_085.webp",
+    "prompt": "Ong Ba Bi towering shadowy boogeyman carrying glowing cursed sacks with eerie glowing eyes in mist, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_086",
+    "name": "Ma Lai",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_086.webp",
+    "prompt": "Ma Lai spectral blood-aura night spirit with glowing crimson eyes and floating dark ribbons, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_087",
+    "name": "Thần Trùng",
+    "rarity": "UR",
+    "category": "CHARACTER",
+    "filename": "CHAR_087.webp",
+    "prompt": "Than Trung terrifying winged crimson-violet underworld death bird perched atop ancient gravestone amidst cursed purple smoke, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_088",
+    "name": "Ma Bóng Đè",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_088.webp",
+    "prompt": "Ma Bong De heavy shadowy nightmare wraith pressing spectral chains onto paralyzed silhouette, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_089",
+    "name": "Rắn Hổ Mây Khổng Lồ",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_089.webp",
+    "prompt": "Giant Cloud Cobra colossal emerald-black venomous serpent coiling above misty U Minh jungle canopy, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_090",
+    "name": "Tướng Giặc Ân",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_090.webp",
+    "prompt": "Yin Invader Warlord ruthless armored general in dark iron armor commanding ranks of shadowy soldiers, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_091",
+    "name": "Lý Thông",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_091.webp",
+    "prompt": "Ly Thong scheming merchant warrior in dark silk attire hiding poisoned dagger behind back with sly smirk, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_092",
+    "name": "Mẹ Cám",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_092.webp",
+    "prompt": "Me Cam cruel wicked stepmother glaring in dark brocade dress holding thorny branches, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_093",
+    "name": "Cám",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_093.webp",
+    "prompt": "Cam jealous stepsister in gaudy crimson silk sneering while clutching stolen bamboo basket, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_094",
+    "name": "Bá Kiến",
+    "rarity": "SR",
+    "category": "CHARACTER",
+    "filename": "CHAR_094.webp",
+    "prompt": "Ba Kien cunning colonial village tyrant in silk Mandarin gown counting silver coins with menacing shadow, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_095",
+    "name": "Lý Cường",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_095.webp",
+    "prompt": "Ly Cuong arrogant village enforcer swinging wooden baton with ruthless sneer, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_096",
+    "name": "Người Anh Tham Lam",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_096.webp",
+    "prompt": "Greedy Elder Brother staggering beneath massive overflowing twelve-span sack of cursed gold coins, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_097",
+    "name": "Phú Ông",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_097.webp",
+    "prompt": "Phu Ong plump greedy landlord sitting atop heavy wooden treasure chest clutching abacus, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_098",
+    "name": "Mã Giám Sinh",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_098.webp",
+    "prompt": "Ma Giam Sinh sinister merchant in dark brocade robe dangling gold scales and shadowy contract, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_099",
+    "name": "Tú Bà",
+    "rarity": "R",
+    "category": "CHARACTER",
+    "filename": "CHAR_099.webp",
+    "prompt": "Tu Ba calculating brothel mistress holding ornate painted fan amidst crimson silk curtains and dark smoke, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "CHAR_100",
+    "name": "Sở Khanh",
+    "rarity": "N",
+    "category": "CHARACTER",
+    "filename": "CHAR_100.webp",
+    "prompt": "So Khanh slick cowardly dandy fleeing into dark shadows leaving behind shattered jade token, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EXTRA_001",
+    "name": "Rồng Vàng Thăng Long",
+    "rarity": "UR",
+    "category": "EXTRA_CHARACTER",
+    "filename": "EXTRA_001.webp",
+    "prompt": "Thang Long Golden Dragon ascending majestically from shimmering Red River mist over ancient citadel, radiant golden scales, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EXTRA_002",
+    "name": "Hợp Thể Lạc Hồng",
+    "rarity": "SSR",
+    "category": "EXTRA_CHARACTER",
+    "filename": "EXTRA_002.webp",
+    "prompt": "Divine Fusion of Lac Long Quan and Au Co, radiant golden dragon and celestial phoenix intertwined in cosmic lotus halo, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EXTRA_003",
+    "name": "Tứ Đại Yêu Thần",
+    "rarity": "SSR",
+    "category": "EXTRA_CHARACTER",
+    "filename": "EXTRA_003.webp",
+    "prompt": "Four Great Demon Lords fused into colossal multi-headed shadow deity of flood, cursed forest, nine-tailed purple flame, and underworld doom, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_001",
+    "name": "Hịch Tướng Sĩ",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "SPELL_001.webp",
+    "prompt": "Glowing crimson and gold military proclamation scroll unfurling over roaring Vietnamese army banners, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_002",
+    "name": "Hợp Bích Huyền Tích",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "SPELL_002.webp",
+    "prompt": "Swirling yin-yang bronze drum portal merging golden dragon energy and mystical lotus light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_003",
+    "name": "Chiêu Hồn Từ Âm Phủ",
+    "rarity": "UR",
+    "category": "SPELL",
+    "filename": "SPELL_003.webp",
+    "prompt": "Luminous jade lotus lantern summoning golden spirit silhouette from swirling underworld mist, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_004",
+    "name": "Bão Lốc Biển Đông",
+    "rarity": "UR",
+    "category": "SPELL",
+    "filename": "SPELL_004.webp",
+    "prompt": "Colossal East Sea typhoon vortex shattering dark talismans and mystical traps across ocean waves, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_005",
+    "name": "Sét Đánh Thiên Lôi",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "SPELL_005.webp",
+    "prompt": "Blinding golden-violet heavenly lightning bolts striking down enemy battlefield from storm clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_006",
+    "name": "Mâm Ngũ Quả",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "SPELL_006.webp",
+    "prompt": "Ornate lacquered tray of five vibrant Vietnamese fruits glowing with warm ancestral blessing light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_007",
+    "name": "Chén Rượu Thề",
+    "rarity": "N",
+    "category": "SPELL",
+    "filename": "SPELL_007.webp",
+    "prompt": "Two antique ceramic wine cups clinking over flaming brazier with glowing crimson oath sparks, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_008",
+    "name": "Phép Thanh Tẩy",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "SPELL_008.webp",
+    "prompt": "Radiant golden lotus beam purifying dark demonic shadow into sparkling light motes, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_009",
+    "name": "Trống Đồng Đông Sơn",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "SPELL_009.webp",
+    "prompt": "Sacred Dong Son bronze drum radiating concentric golden sonic shockwaves and ancient Lac bird motifs, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_010",
+    "name": "Cờ Lau Tập Trận",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "SPELL_010.webp",
+    "prompt": "Two bundles of white reed banners planted in golden earth forming defensive phantom barricade, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_011",
+    "name": "Thần Tốc Hành Quân",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "SPELL_011.webp",
+    "prompt": "Blazing swift cavalry silhouettes charging through night mist under crimson West Son war flags, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_012",
+    "name": "Khắc Nhập Khắc Xuất",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "SPELL_012.webp",
+    "prompt": "Glowing green bamboo joints snapping together and apart with emerald arcane runes, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_013",
+    "name": "Đốt Trại Địch",
+    "rarity": "N",
+    "category": "SPELL",
+    "filename": "SPELL_013.webp",
+    "prompt": "Flaming fire arrows raining down upon dark wooden enemy camp and hidden traps at night, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "SPELL_014",
+    "name": "Bát Cháo Giải Độc",
+    "rarity": "N",
+    "category": "SPELL",
+    "filename": "SPELL_014.webp",
+    "prompt": "Warm glowing ceramic bowl of herbal onion porridge dispelling purple poison mist, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_001",
+    "name": "Nỏ Thần An Dương Vương",
+    "rarity": "UR",
+    "category": "SPELL",
+    "filename": "EQUIP_001.webp",
+    "prompt": "Ornate golden repeating crossbow inlaid with glowing tortoise-claw trigger and radiant arrows, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_002",
+    "name": "Gươm Thuận Thiên",
+    "rarity": "UR",
+    "category": "SPELL",
+    "filename": "EQUIP_002.webp",
+    "prompt": "Legendary glowing golden broadsword inscribed with Thuan Thien runes floating over emerald lake ripples, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_003",
+    "name": "Roi Sắt Phù Đổng",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "EQUIP_003.webp",
+    "prompt": "Heavy glowing iron battle whip wreathed in fiery orange sparks and metallic lightning, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_004",
+    "name": "Đàn Thần Thạch Sanh",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "EQUIP_004.webp",
+    "prompt": "Ancient Vietnamese wooden lute radiating hypnotic golden soundwaves, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_005",
+    "name": "Niêu Cơm Thạch Sanh",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "EQUIP_005.webp",
+    "prompt": "Small clay rice pot overflowing with endless steaming golden-white rice aura, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_006",
+    "name": "Quạt Mo Thằng Bờm",
+    "rarity": "N",
+    "category": "SPELL",
+    "filename": "EQUIP_006.webp",
+    "prompt": "Simple dried areca-palm fan glowing with surprisingly sturdy golden earth shield barrier, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_007",
+    "name": "Áo Tàng Hình",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "EQUIP_007.webp",
+    "prompt": "Shimmering translucent silk cloak fading into ethereal mist and starry light, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "EQUIP_008",
+    "name": "Hồ Lô Hút Yêu",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "EQUIP_008.webp",
+    "prompt": "Sacred lacquered jade gourd emitting swirling golden vortex trapping shadowy spirits, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_001",
+    "name": "Núi Tản Viên",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "FIELD_001.webp",
+    "prompt": "Towering emerald Mount Tan Vien peaks pierced by golden sunbeams above swirling clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_002",
+    "name": "Biển Đông Dậy Sóng",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "FIELD_002.webp",
+    "prompt": "Turbulent East Sea ocean waves crashing under dramatic moonlight with glowing cyan currents, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_003",
+    "name": "Đầm Dạ Trạch",
+    "rarity": "R",
+    "category": "SPELL",
+    "filename": "FIELD_003.webp",
+    "prompt": "Misty vast reed marshland glowing with protective emerald fireflies at dawn, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_004",
+    "name": "Kinh Thành Thăng Long",
+    "rarity": "UR",
+    "category": "SPELL",
+    "filename": "FIELD_004.webp",
+    "prompt": "Imperial Thang Long citadel gates bathed in golden sunrise and soaring dragon clouds, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_005",
+    "name": "Rừng Thiêng Nước Độc",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "FIELD_005.webp",
+    "prompt": "Dark haunted ancient jungle filled with glowing purple miasma and twisted banyan roots, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "FIELD_006",
+    "name": "Âm Tào Địa Phủ",
+    "rarity": "SR",
+    "category": "SPELL",
+    "filename": "FIELD_006.webp",
+    "prompt": "Dark underworld stone palace with spectral green lanterns and bridge of souls over shadowy river, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_001",
+    "name": "Trận Cọc Bạch Đằng",
+    "rarity": "UR",
+    "category": "TRAP",
+    "filename": "TRAP_001.webp",
+    "prompt": "Sharpened iron-tipped wooden stakes bursting through receding stormy river waters impaling enemy fleet, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_002",
+    "name": "Hầm Chông Rừng Sâu",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_002.webp",
+    "prompt": "Hidden bamboo spike pit trap snapping open beneath heavy boots in misty forest, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_003",
+    "name": "Bùa Trấn Yểm",
+    "rarity": "SR",
+    "category": "TRAP",
+    "filename": "TRAP_003.webp",
+    "prompt": "Glowing crimson and yellow paper talisman wrapping spectral sealing chains around dark entity, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_004",
+    "name": "Vườn Không Nhà Trống",
+    "rarity": "SR",
+    "category": "TRAP",
+    "filename": "TRAP_004.webp",
+    "prompt": "Deserted ancient Vietnamese village gates with drifting mist halting charging enemy cavalry, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_005",
+    "name": "Phản Gián Kế",
+    "rarity": "UR",
+    "category": "TRAP",
+    "filename": "TRAP_005.webp",
+    "prompt": "Two shadowy strategists crossing glowing crimson fans shattering an enemy secret scroll, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_006",
+    "name": "Lời Nguyền Mỵ Châu",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_006.webp",
+    "prompt": "Glowing white goose feathers turning into spectral crimson chains shattering enemy card, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_007",
+    "name": "Lưới Thiên La Địa Võng",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_007.webp",
+    "prompt": "Golden luminous celestial net descending from sky trapping summoned silhouette, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_008",
+    "name": "Gậy Ông Đập Lưng Ông",
+    "rarity": "SR",
+    "category": "TRAP",
+    "filename": "TRAP_008.webp",
+    "prompt": "Mirror shield of folk justice deflecting blazing crimson lightning back at caster, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_009",
+    "name": "Tức Nước Vỡ Bờ",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_009.webp",
+    "prompt": "Bursting dike releasing raging golden floodwater summoning a fierce spirit hero, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_010",
+    "name": "Bóng Đêm Yêu Giới",
+    "rarity": "SR",
+    "category": "TRAP",
+    "filename": "TRAP_010.webp",
+    "prompt": "Dense purple demonic fog bank swallowing incoming golden sword slash, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_011",
+    "name": "Cầu Nại Hà",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_011.webp",
+    "prompt": "Stone bridge over dark glowing underworld river pulling departing spirit into void, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  },
+  {
+    "id": "TRAP_012",
+    "name": "Mưu Hèn Kế Bẩn",
+    "rarity": "R",
+    "category": "TRAP",
+    "filename": "TRAP_012.webp",
+    "prompt": "Shadowy hand snatching glowing scroll out of dark underworld tomb, Vietnamese mythological trading card game artwork, modern Vietnamese lacquer painting (Sơn Mài) mixed with dark fantasy anime illustration, gold leaf accents, dramatic rim lighting, centered composition, no text, no watermark, 1:1 square aspect ratio"
+  }
+]

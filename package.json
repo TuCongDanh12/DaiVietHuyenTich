@@ -1,0 +1,23 @@
+{
+  "name": "dai-viet-huyen-tich",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@dvht/server\" \"npm run dev --workspace=@dvht/web\"",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "export-art-prompts": "npx tsx scripts/export-art-prompts.ts",
+    "generate-cards": "npx tsx scripts/generate-with-gemini.ts"
+  },
+  "devDependencies": {
+    "@google/genai": "^3.9.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

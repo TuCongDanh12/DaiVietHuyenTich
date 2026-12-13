@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0b0908;
+    color: #fef3c7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-dong-son {
+  animation: slowSpin 90s linear infinite;
+}
+
+.holo-foil {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 215, 0, 0) 15%,
+    rgba(255, 240, 150, 0.35) 35%,
+    rgba(56, 189, 248, 0.25) 50%,
+    rgba(244, 114, 182, 0.25) 65%,
+    rgba(255, 215, 0, 0) 85%
+  );
+  mix-blend-mode: color-dodge;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #140f0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #5c4028;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #92663e;
+}
