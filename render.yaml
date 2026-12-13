@@ -3,11 +3,9 @@ services:
     name: dai-viet-huyen-tich-server
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/server
-    startCommand: npm run start --workspace=@dvht/server
+    buildCommand: npm install --include=dev && npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/server
+    startCommand: NODE_ENV=production npm run start --workspace=@dvht/server
     healthCheckPath: /health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: CORS_ORIGIN
         value: "*"

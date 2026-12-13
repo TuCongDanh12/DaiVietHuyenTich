@@ -13,8 +13,8 @@ Repo đã có sẵn file `render.yaml`:
 3. Nếu cấu hình tay, dùng các thông số sau:
    - **Runtime:** `Node`
    - **Plan:** `Free`
-   - **Build Command:** `npm install && npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/server`
-   - **Start Command:** `npm run start --workspace=@dvht/server`
+   - **Build Command:** `npm install --include=dev && npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/server`
+   - **Start Command:** `NODE_ENV=production npm run start --workspace=@dvht/server`
    - **Health Check Path:** `/health`
    - **Environment Variables:** `CORS_ORIGIN=*` (sau khi có domain Vercel thì đổi thành domain Vercel, ví dụ `https://dai-viet-huyen-tich.vercel.app`)
 4. Chờ deploy xong và copy URL server (ví dụ `https://dai-viet-huyen-tich-server.onrender.com`).
