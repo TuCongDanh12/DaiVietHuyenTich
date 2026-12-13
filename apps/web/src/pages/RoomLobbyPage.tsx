@@ -39,13 +39,25 @@ export function RoomLobbyPage() {
 
   useEffect(() => {
     if (!nameConfirmed) return;
+    const st = useMatchStore.getState();
+    if (
+      code !== 'NEW' &&
+      st.mode === 'PVP' &&
+      st.socket?.connected &&
+      st.roomCode?.toUpperCase() === code.toUpperCase()
+    ) {
+      return;
+    }
     connectPvp(code, displayName, activeDeck);
-    return () => {
-      // Keep connection when navigating within room, clean up on unmount
-      leavePvp();
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nameConfirmed, code]);
+
+  // Only leave PvP room when actually leaving RoomLobbyPage (not when /room/NEW -> /room/:code)
+  useEffect(() => {
+    return () => {
+      leavePvp();
+    };
+  }, [leavePvp]);
 
   // Update URL bar once server assigns 6-char room code
   useEffect(() => {
