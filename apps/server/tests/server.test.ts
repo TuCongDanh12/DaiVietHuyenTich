@@ -282,4 +282,71 @@ describe('Milestone 3: Authoritative PvP Server', () => {
     expect(roomPub.players[1]?.username).toBe('kythu_b');
     expect(roomPub.players[1]?.displayName).toBe('Lê Lợi');
   });
+
+  it('lists all public & private rooms while hiding private room codes and requiring exact code', async () => {
+    const srv = createGameServer({ inMemoryAccounts: true });
+    await new Promise<void>((resolve) => srv.httpServer.listen(0, resolve));
+    const addr = srv.httpServer.address();
+    const port = typeof addr === 'object' && addr ? addr.port : 3004;
+    const url = `http://localhost:${port}`;
+
+    const cPub = await connectClient(url);
+    const cPriv = await connectClient(url);
+    const cGuest = await connectClient(url);
+    cleanupFns.push(async () => {
+      cPub.disconnect();
+      cPriv.disconnect();
+      cGuest.disconnect();
+      srv.io.close();
+      await new Promise<void>((res) => srv.httpServer.close(() => res()));
+    });
+
+    const pubP = waitForEvent(cPub, 'room:joined');
+    cPub.emit('room:create', { displayName: 'Chủ Công Khai', sessionToken: 'pub-1', isPublic: true });
+    const pubJoined = await pubP;
+
+    const privP = waitForEvent(cPriv, 'room:joined');
+    cPriv.emit('room:create', { displayName: 'Chủ Riêng Tư', sessionToken: 'priv-1', isPublic: false });
+    const privJoined = await privP;
+
+    const listRes = await fetch(`${url}/api/rooms`);
+    expect(listRes.status).toBe(200);
+    const listJson = (await listRes.json()) as {
+      rooms: {
+        roomId: string;
+        roomCode?: string;
+        hostName: string;
+        isPublic: boolean;
+      }[];
+    };
+    expect(listJson.rooms).toHaveLength(2);
+    const pubSummary = listJson.rooms.find((r) => r.isPublic);
+    const privSummary = listJson.rooms.find((r) => !r.isPublic);
+
+    expect(pubSummary?.roomCode).toBe(pubJoined.roomCode);
+    expect(privSummary).toBeDefined();
+    expect(privSummary?.roomCode).toBeUndefined();
+
+    // Entering wrong code for the private room fails
+    const errP = waitForEvent(cGuest, 'room:error');
+    cGuest.emit('room:join', {
+      roomCode: pubJoined.roomCode,
+      displayName: 'Khách',
+      sessionToken: 'g-1',
+      expectedRoomId: privSummary!.roomId,
+    });
+    const err = await errP;
+    expect(err.code).toBe('JOIN_FAILED');
+
+    // Entering exact private code succeeds
+    const okP = waitForEvent(cGuest, 'room:joined');
+    cGuest.emit('room:join', {
+      roomCode: privJoined.roomCode,
+      displayName: 'Khách',
+      sessionToken: 'g-1',
+      expectedRoomId: privSummary!.roomId,
+    });
+    const okJoined = await okP;
+    expect(okJoined.roomCode).toBe(privJoined.roomCode);
+  });
 });

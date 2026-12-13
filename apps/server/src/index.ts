@@ -74,6 +74,10 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
     res.json({ ok: true, service: 'dai-viet-huyen-tich-server', timestamp: Date.now() });
   });
 
+  app.get('/api/rooms', (_req, res) => {
+    res.json({ rooms: roomManager.listPublicRooms() });
+  });
+
   app.post('/api/auth/register', async (req, res) => {
     try {
       const body = (req.body ?? {}) as Record<string, unknown>;
@@ -192,6 +196,14 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
       return true;
     };
 
+    const broadcastRooms = () => {
+      io.emit('rooms:updated', roomManager.listPublicRooms());
+    };
+
+    socket.on('room:list_request', () => {
+      socket.emit('rooms:updated', roomManager.listPublicRooms());
+    });
+
     socket.on('room:create', (payload) => {
       if (!checkRate()) return;
       const auth = accountStore.verifyToken(payload.authToken);
@@ -201,6 +213,7 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
         effectiveName,
         payload.sessionToken,
         auth?.username,
+        payload.isPublic ?? true,
       );
       void socket.join(room.roomCode);
       socket.emit('room:joined', {
@@ -209,6 +222,7 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
         sessionToken: player.sessionToken,
       });
       io.to(room.roomCode).emit('room:updated', roomManager.toPublicState(room));
+      broadcastRooms();
     });
 
     socket.on('room:join', (payload) => {
@@ -221,6 +235,7 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
         effectiveName,
         payload.sessionToken,
         auth?.username,
+        payload.expectedRoomId,
       );
       if (res.error || !res.room || !res.player) {
         socket.emit('room:error', { code: 'JOIN_FAILED', message: res.error ?? 'Không thể vào phòng.' });
@@ -233,6 +248,7 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
         sessionToken: res.player.sessionToken,
       });
       io.to(res.room.roomCode).emit('room:updated', roomManager.toPublicState(res.room));
+      broadcastRooms();
       if (res.reconnected && res.room.status === 'IN_GAME') {
         matchController.syncReconnectedPlayer(res.room, res.player.playerId, socket.id);
       }
@@ -295,11 +311,25 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
       });
     });
 
+    socket.on('room:set_visibility', (payload) => {
+      if (!checkRate()) return;
+      const res = roomManager.setVisibility(socket.id, payload.isPublic);
+      if (res.error || !res.room) {
+        socket.emit('room:error', { code: 'VISIBILITY_FAILED', message: res.error ?? 'Không thể đổi chế độ phòng.' });
+        return;
+      }
+      io.to(res.room.roomCode).emit('room:updated', roomManager.toPublicState(res.room));
+      broadcastRooms();
+    });
+
     socket.on('room:leave', () => {
       const left = roomManager.leaveBySocket(socket.id);
       if (left.room) {
         matchController.cleanupMatch(left.room.roomCode);
         io.to(left.room.roomCode).emit('room:updated', roomManager.toPublicState(left.room));
+      }
+      if (left.room || left.roomDeleted) {
+        broadcastRooms();
       }
     });
 

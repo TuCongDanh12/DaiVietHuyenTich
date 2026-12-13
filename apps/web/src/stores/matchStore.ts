@@ -92,9 +92,15 @@ interface MatchStore {
   reconnectDeadline?: number;
 
   // Room / PvP methods
-  connectPvp: (targetCode: string, displayName: string, deck: DeckList) => void;
+  connectPvp: (
+    targetCode: string,
+    displayName: string,
+    deck: DeckList,
+    options?: { isPublic?: boolean; expectedRoomId?: string },
+  ) => void;
   selectRoomDeck: (deck: DeckList) => void;
   toggleReady: (ready: boolean) => void;
+  setRoomVisibility: (isPublic: boolean) => void;
   sendChat: (message: string) => void;
   requestRematch: () => void;
   leavePvp: () => void;
@@ -186,7 +192,7 @@ export const useMatchStore = create<MatchStore>((set, get) => {
     actionError: null,
     opponentConnected: true,
 
-    connectPvp: (targetCode, displayName, deck) => {
+    connectPvp: (targetCode, displayName, deck, options) => {
       const prev = get().socket;
       if (prev) prev.disconnect();
       if (aiTimer) clearTimeout(aiTimer);
@@ -213,11 +219,22 @@ export const useMatchStore = create<MatchStore>((set, get) => {
         const savedRoom = sessionStorage.getItem('dvht_room_code');
         const authToken = useAuthStore.getState().token ?? undefined;
         if (targetCode === 'NEW') {
-          socket.emit('room:create', { displayName, sessionToken: token, authToken });
+          socket.emit('room:create', {
+            displayName,
+            sessionToken: token,
+            authToken,
+            isPublic: options?.isPublic ?? true,
+          });
         } else if (savedRoom && savedRoom.toUpperCase() === targetCode.toUpperCase()) {
           socket.emit('room:reconnect', { roomCode: targetCode, sessionToken: token });
         } else {
-          socket.emit('room:join', { roomCode: targetCode, displayName, sessionToken: token, authToken });
+          socket.emit('room:join', {
+            roomCode: targetCode,
+            displayName,
+            sessionToken: token,
+            authToken,
+            expectedRoomId: options?.expectedRoomId,
+          });
         }
       });
 
@@ -302,6 +319,10 @@ export const useMatchStore = create<MatchStore>((set, get) => {
 
     toggleReady: (ready) => {
       get().socket?.emit('room:toggle_ready', { ready });
+    },
+
+    setRoomVisibility: (isPublic) => {
+      get().socket?.emit('room:set_visibility', { isPublic });
     },
 
     sendChat: (message) => {

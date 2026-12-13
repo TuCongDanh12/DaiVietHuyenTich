@@ -3,6 +3,7 @@ import {
   validateDeck,
   type PublicRoomPlayer,
   type PublicRoomState,
+  type PublicRoomSummary,
 } from '@dvht/shared-engine';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -23,8 +24,10 @@ export interface RoomPlayer {
 }
 
 export interface RoomRecord {
+  roomId: string;
   roomCode: string;
   hostId: string;
+  isPublic: boolean;
   status: 'WAITING' | 'IN_GAME' | 'FINISHED';
   players: RoomPlayer[];
   rematchVotes: Set<string>;
@@ -53,9 +56,11 @@ export class RoomManager {
     displayName: string,
     sessionToken: string,
     username?: string,
+    isPublic = true,
   ): { room: RoomRecord; player: RoomPlayer } {
     this.leaveBySocket(socketId);
     const roomCode = this.generateRoomCode();
+    const roomId = `rm_${Math.random().toString(36).slice(2, 10)}`;
     const playerId = `p_${Math.random().toString(36).slice(2, 10)}`;
     const defaultDeck = STARTER_DECKS[0]!;
     const player: RoomPlayer = {
@@ -72,8 +77,10 @@ export class RoomManager {
     };
 
     const room: RoomRecord = {
+      roomId,
       roomCode,
       hostId: playerId,
+      isPublic: Boolean(isPublic),
       status: 'WAITING',
       players: [player],
       rematchVotes: new Set(),
@@ -91,11 +98,15 @@ export class RoomManager {
     displayName: string,
     sessionToken: string,
     username?: string,
+    expectedRoomId?: string,
   ): { room?: RoomRecord; player?: RoomPlayer; error?: string; reconnected?: boolean } {
     const roomCode = rawCode.trim().toUpperCase();
     const room = this.rooms.get(roomCode);
     if (!room) {
       return { error: 'Không tìm thấy phòng với mã này.' };
+    }
+    if (expectedRoomId && room.roomId !== expectedRoomId) {
+      return { error: 'Mã phòng không khớp với phòng riêng tư bạn đã chọn.' };
     }
 
     // Check if same sessionToken is reconnecting
@@ -208,6 +219,43 @@ export class RoomManager {
     return { room };
   }
 
+  setVisibility(socketId: string, isPublic: boolean): { room?: RoomRecord; error?: string } {
+    const mapping = this.socketToRoom.get(socketId);
+    if (!mapping) return { error: 'Bạn chưa ở trong phòng nào.' };
+    const room = this.rooms.get(mapping.roomCode);
+    if (!room) return { error: 'Phòng không tồn tại.' };
+    if (room.hostId !== mapping.playerId) return { error: 'Chỉ chủ phòng mới được đổi chế độ phòng.' };
+    if (room.status !== 'WAITING') return { error: 'Chỉ được đổi khi trận đấu chưa bắt đầu.' };
+
+    room.isPublic = Boolean(isPublic);
+    return { room };
+  }
+
+  listPublicRooms(): PublicRoomSummary[] {
+    const list: PublicRoomSummary[] = [];
+    for (const room of this.rooms.values()) {
+      const host = room.players.find((p) => p.playerId === room.hostId) ?? room.players[0];
+      list.push({
+        roomId: room.roomId,
+        roomCode: room.isPublic ? room.roomCode : undefined,
+        hostName: host?.displayName ?? 'Kỳ Thủ',
+        hostUsername: host?.username,
+        playerCount: room.players.length,
+        maxPlayers: 2,
+        status: room.status,
+        isPublic: room.isPublic,
+        createdAt: room.createdAt,
+      });
+    }
+    return list.sort((a, b) => {
+      const statusWeight = (s: PublicRoomSummary['status']) => (s === 'WAITING' ? 0 : s === 'IN_GAME' ? 1 : 2);
+      const dw = statusWeight(a.status) - statusWeight(b.status);
+      if (dw !== 0) return dw;
+      if (a.isPublic !== b.isPublic) return a.isPublic ? -1 : 1;
+      return b.createdAt - a.createdAt;
+    });
+  }
+
   getBySocket(socketId: string): { room: RoomRecord; player: RoomPlayer } | null {
     const mapping = this.socketToRoom.get(socketId);
     if (!mapping) return null;
@@ -283,8 +331,10 @@ export class RoomManager {
       deckName: p.deckName,
     }));
     return {
+      roomId: room.roomId,
       roomCode: room.roomCode,
       hostId: room.hostId,
+      isPublic: room.isPublic,
       players,
       status: room.status,
       rematchVotes: Array.from(room.rematchVotes),

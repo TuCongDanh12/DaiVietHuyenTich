@@ -5,7 +5,9 @@ import {
   Bot,
   Check,
   Flame,
+  Globe,
   Layers,
+  Lock,
   LogIn,
   LogOut,
   MousePointerClick,
@@ -31,6 +33,7 @@ export function HomePage() {
 
   const [displayName, setDisplayName] = useState(() => getEffectiveDisplayName());
   const [joinCode, setJoinCode] = useState('');
+  const [createRoomPublic, setCreateRoomPublic] = useState(true);
   const [guideOpen, setGuideOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
@@ -46,7 +49,7 @@ export function HomePage() {
 
   const handleCreateRoom = () => {
     saveName(displayName);
-    navigate('/room/NEW');
+    navigate(`/room/NEW?public=${createRoomPublic ? '1' : '0'}`);
   };
 
   const handleJoinRoom = () => {
@@ -214,12 +217,36 @@ export function HomePage() {
             </div>
 
             <div className="mt-5 space-y-2.5">
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setCreateRoomPublic(true)}
+                  className={`flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 border cursor-pointer transition ${
+                    createRoomPublic
+                      ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+                      : 'bg-black/40 border-amber-500/20 text-amber-200/60'
+                  }`}
+                >
+                  <Globe className="w-3 h-3" /> Công Khai
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreateRoomPublic(false)}
+                  className={`flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 border cursor-pointer transition ${
+                    !createRoomPublic
+                      ? 'bg-rose-500/20 border-rose-400/60 text-rose-200'
+                      : 'bg-black/40 border-amber-500/20 text-amber-200/60'
+                  }`}
+                >
+                  <Lock className="w-3 h-3" /> Riêng Tư
+                </button>
+              </div>
               <button
                 onClick={handleCreateRoom}
                 className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-700 to-amber-700 hover:from-rose-600 hover:to-amber-600 text-amber-50 font-bold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition"
               >
                 <PlusCircle className="w-4 h-4" />
-                Tạo Phòng Mới
+                Tạo Phòng {createRoomPublic ? 'Công Khai' : 'Riêng Tư'}
               </button>
               <div className="flex gap-2">
                 <input
@@ -239,6 +266,16 @@ export function HomePage() {
                   Vào
                 </button>
               </div>
+              <button
+                onClick={() => {
+                  saveName(displayName);
+                  navigate('/rooms');
+                }}
+                className="w-full py-2 px-3 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-500/30 text-amber-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+              >
+                <Users className="w-3.5 h-3.5 text-amber-400" />
+                Xem Danh Sách Tất Cả Phòng
+              </button>
             </div>
           </div>
 

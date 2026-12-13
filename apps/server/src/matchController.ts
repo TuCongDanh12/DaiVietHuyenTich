@@ -76,6 +76,7 @@ export class MatchController {
       }
     }
     this.io.to(room.roomCode).emit('room:updated', this.roomManager.toPublicState(room));
+    this.io.emit('rooms:updated', this.roomManager.listPublicRooms());
     return state;
   }
 
@@ -121,9 +122,11 @@ export class MatchController {
       const remaining = room.players.filter((p) => p.connected);
       if (remaining.length === 0) {
         this.roomManager.deleteRoom(room.roomCode);
+        this.io.emit('rooms:updated', this.roomManager.listPublicRooms());
         return;
       }
       this.io.to(room.roomCode).emit('room:updated', this.roomManager.toPublicState(room));
+      this.io.emit('rooms:updated', this.roomManager.listPublicRooms());
       return;
     }
 
@@ -160,6 +163,9 @@ export class MatchController {
       events: [],
     });
     this.io.to(room.roomCode).emit('room:updated', this.roomManager.toPublicState(room));
+    if (session.state.winnerId) {
+      this.io.emit('rooms:updated', this.roomManager.listPublicRooms());
+    }
   }
 
   handleRematchVote(socketId: string): void {
@@ -204,6 +210,9 @@ export class MatchController {
       }
     }
     this.io.to(room.roomCode).emit('room:updated', this.roomManager.toPublicState(room));
+    if (session.state.winnerId) {
+      this.io.emit('rooms:updated', this.roomManager.listPublicRooms());
+    }
   }
 
   private clearTimers(session: MatchSession): void {
