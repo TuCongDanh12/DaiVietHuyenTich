@@ -37,6 +37,7 @@ describe('Milestone 3: Authoritative PvP Server', () => {
 
   it('creates room, validates decks, starts match with Fog of War, handles reconnect and rematch', async () => {
     const srv = createGameServer({
+      inMemoryAccounts: true,
       timings: {
         turnTimeoutMs: 60_000,
         maxTurnTotalMs: 120_000,
@@ -138,6 +139,7 @@ describe('Milestone 3: Authoritative PvP Server', () => {
 
   it('auto-resolves disconnect win after grace timeout expires', async () => {
     const srv = createGameServer({
+      inMemoryAccounts: true,
       timings: {
         turnTimeoutMs: 60_000,
         maxTurnTotalMs: 120_000,
@@ -184,5 +186,100 @@ describe('Milestone 3: Authoritative PvP Server', () => {
     const finalState = await winP;
     expect(finalState.winnerId).toBe(p2Joined.playerId);
     expect(finalState.winReason).toBe('DISCONNECT');
+  });
+
+  it('registers, logs in, saves custom decks, and exposes verified username in PvP rooms', async () => {
+    const srv = createGameServer({ inMemoryAccounts: true });
+    await new Promise<void>((resolve) => srv.httpServer.listen(0, resolve));
+    const addr = srv.httpServer.address();
+    const port = typeof addr === 'object' && addr ? addr.port : 3003;
+    const url = `http://localhost:${port}`;
+
+    const c1 = await connectClient(url);
+    const c2 = await connectClient(url);
+    cleanupFns.push(async () => {
+      c1.disconnect();
+      c2.disconnect();
+      srv.io.close();
+      await new Promise<void>((res) => srv.httpServer.close(() => res()));
+    });
+
+    const regRes = await fetch(`${url}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'kythu_a',
+        password: 'secret123',
+        displayName: 'Trần Quốc Tuấn',
+      }),
+    });
+    expect(regRes.status).toBe(201);
+    const regJson = (await regRes.json()) as { token: string; user: { username: string; displayName: string } };
+    expect(regJson.user.username).toBe('kythu_a');
+
+    const sampleDeck = {
+      id: 'custom_1',
+      name: 'Bộ Đông A Tự Tạo',
+      mainDeck: [...STARTER_DECKS[0]!.mainDeck],
+      extraDeck: [...STARTER_DECKS[0]!.extraDeck],
+      updatedAt: Date.now(),
+    };
+    const saveRes = await fetch(`${url}/api/decks`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${regJson.token}`,
+      },
+      body: JSON.stringify({ decks: [sampleDeck], activeDeckId: 'custom_1' }),
+    });
+    expect(saveRes.status).toBe(200);
+
+    const loginRes = await fetch(`${url}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'kythu_a', password: 'secret123' }),
+    });
+    expect(loginRes.status).toBe(200);
+    const loginJson = (await loginRes.json()) as { decks: { id: string; name: string }[]; activeDeckId: string };
+    expect(loginJson.decks).toHaveLength(1);
+    expect(loginJson.decks[0]?.name).toBe('Bộ Đông A Tự Tạo');
+    expect(loginJson.activeDeckId).toBe('custom_1');
+
+    const reg2Res = await fetch(`${url}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'kythu_b',
+        password: 'secret456',
+        displayName: 'Lê Lợi',
+      }),
+    });
+    const reg2Json = (await reg2Res.json()) as { token: string };
+
+    const p1JoinedP = waitForEvent(c1, 'room:joined');
+    c1.emit('room:create', {
+      displayName: 'Ignored Name',
+      sessionToken: 'auth-p1',
+      authToken: regJson.token,
+    });
+    const p1Joined = await p1JoinedP;
+
+    const updatedP = new Promise<{ players: { displayName: string; username?: string }[] }>((resolve) => {
+      c1.on('room:updated', (r) => {
+        if (r.players.length === 2) resolve(r);
+      });
+    });
+
+    c2.emit('room:join', {
+      roomCode: p1Joined.roomCode,
+      displayName: 'Ignored B',
+      sessionToken: 'auth-p2',
+      authToken: reg2Json.token,
+    });
+    const roomPub = await updatedP;
+    expect(roomPub.players[0]?.username).toBe('kythu_a');
+    expect(roomPub.players[0]?.displayName).toBe('Trần Quốc Tuấn');
+    expect(roomPub.players[1]?.username).toBe('kythu_b');
+    expect(roomPub.players[1]?.displayName).toBe('Lê Lợi');
   });
 });

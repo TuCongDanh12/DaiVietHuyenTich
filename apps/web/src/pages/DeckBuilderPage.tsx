@@ -5,8 +5,10 @@ import {
   CheckCircle2,
   Copy,
   Download,
+  LogIn,
   Plus,
   Search,
+  ShieldCheck,
   Trash2,
   Upload,
   XCircle,
@@ -22,6 +24,8 @@ import {
 import { DongSonBackdrop } from '../components/DongSonBackdrop';
 import { CardFrame3D } from '../components/card/CardFrame3D';
 import { CardInspector } from '../components/card/CardInspector';
+import { AuthModal } from '../components/modals/AuthModal';
+import { useAuthStore } from '../stores/authStore';
 import { encodeDeckBase64, useDeckStore } from '../stores/deckStore';
 import { ELEMENT_LABELS } from '../utils/cardHelpers';
 
@@ -30,6 +34,7 @@ type StarFilter = 'ALL' | '1-4' | '5-6' | '7+';
 
 export function DeckBuilderPage() {
   const navigate = useNavigate();
+  const { user } = useAuthStore();
   const {
     getAllDecks,
     getActiveDeck,
@@ -39,7 +44,10 @@ export function DeckBuilderPage() {
     updateDeck,
     deleteDeck,
     importDeckFromBase64,
+    syncStatus,
   } = useDeckStore();
+
+  const [authOpen, setAuthOpen] = useState(false);
 
   const allDecks = getAllDecks();
   const activeDeck = getActiveDeck();
@@ -227,6 +235,19 @@ export function DeckBuilderPage() {
             <span className="px-3 py-1 rounded-lg bg-amber-500/25 border border-amber-400/50 text-xs font-semibold text-amber-100">
               {feedbackMsg}
             </span>
+          )}
+          {user ? (
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-xs font-semibold text-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              @{user.username} · {syncStatus === 'syncing' ? 'Đang lưu...' : 'Đã lưu bộ bài'}
+            </span>
+          ) : (
+            <button
+              onClick={() => setAuthOpen(true)}
+              className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 text-xs font-bold flex items-center gap-1 cursor-pointer"
+            >
+              <LogIn className="w-3.5 h-3.5" /> Đăng Nhập Để Lưu
+            </button>
           )}
           <button
             onClick={() => navigate('/solo')}
@@ -565,6 +586,7 @@ export function DeckBuilderPage() {
           </div>
         </section>
       </main>
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </div>
   );
 }

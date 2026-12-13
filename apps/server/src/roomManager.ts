@@ -12,6 +12,7 @@ export interface RoomPlayer {
   sessionToken: string;
   socketId: string | null;
   displayName: string;
+  username?: string;
   ready: boolean;
   connected: boolean;
   deckName: string;
@@ -47,7 +48,12 @@ export class RoomManager {
     return `R${Date.now().toString(36).toUpperCase().slice(-5)}`;
   }
 
-  createRoom(socketId: string, displayName: string, sessionToken: string): { room: RoomRecord; player: RoomPlayer } {
+  createRoom(
+    socketId: string,
+    displayName: string,
+    sessionToken: string,
+    username?: string,
+  ): { room: RoomRecord; player: RoomPlayer } {
     this.leaveBySocket(socketId);
     const roomCode = this.generateRoomCode();
     const playerId = `p_${Math.random().toString(36).slice(2, 10)}`;
@@ -57,6 +63,7 @@ export class RoomManager {
       sessionToken,
       socketId,
       displayName: displayName.trim().slice(0, 24) || 'Kỳ Thủ 1',
+      username,
       ready: false,
       connected: true,
       deckName: defaultDeck.name,
@@ -83,6 +90,7 @@ export class RoomManager {
     rawCode: string,
     displayName: string,
     sessionToken: string,
+    username?: string,
   ): { room?: RoomRecord; player?: RoomPlayer; error?: string; reconnected?: boolean } {
     const roomCode = rawCode.trim().toUpperCase();
     const room = this.rooms.get(roomCode);
@@ -119,6 +127,7 @@ export class RoomManager {
       sessionToken,
       socketId,
       displayName: displayName.trim().slice(0, 24) || 'Kỳ Thủ 2',
+      username,
       ready: false,
       connected: true,
       deckName: defaultDeck.name,
@@ -267,6 +276,7 @@ export class RoomManager {
     const players: PublicRoomPlayer[] = room.players.map((p) => ({
       playerId: p.playerId,
       displayName: p.displayName,
+      username: p.username,
       ready: p.ready,
       connected: p.connected,
       hasDeck: p.mainDeck.length >= 40,

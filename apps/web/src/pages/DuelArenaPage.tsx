@@ -38,6 +38,7 @@ import {
   TributeModal,
 } from '../components/modals/DuelModals';
 import { HowToPlayModal } from '../components/modals/HowToPlayModal';
+import { useAuthStore } from '../stores/authStore';
 import { useDeckStore } from '../stores/deckStore';
 import { useMatchStore } from '../stores/matchStore';
 
@@ -86,12 +87,14 @@ function CardBackTile({
 
 function LpBar({
   name,
+  usernameTag,
   lp,
   maxLp = 8000,
   tone,
   subText,
 }: {
   name: string;
+  usernameTag?: string;
   lp: number;
   maxLp?: number;
   tone: 'opp' | 'me';
@@ -108,11 +111,18 @@ function LpBar({
           : 'bg-emerald-950/75 border-emerald-500/50'
       }`}
     >
-      <div className="flex items-center justify-between gap-3 mb-1">
-        <span className={`text-xs font-bold truncate ${isOpp ? 'text-rose-100' : 'text-emerald-100'}`}>
-          {name}
-        </span>
-        <span className={`font-mono text-sm font-black ${isOpp ? 'text-rose-300' : 'text-emerald-300'}`}>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className={`text-xs font-bold truncate ${isOpp ? 'text-rose-100' : 'text-emerald-100'}`}>
+            {name}
+          </span>
+          {usernameTag && (
+            <span className="px-1.5 py-0.5 rounded bg-black/45 border border-amber-400/30 text-[9px] font-mono text-amber-200/90 shrink-0">
+              {usernameTag}
+            </span>
+          )}
+        </div>
+        <span className={`font-mono text-sm font-black shrink-0 ${isOpp ? 'text-rose-300' : 'text-emerald-300'}`}>
           {lp.toLocaleString()} LP
         </span>
       </div>
@@ -133,6 +143,7 @@ function LpBar({
 
 export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
   const navigate = useNavigate();
+  const { user, getEffectiveDisplayName } = useAuthStore();
   const { getActiveDeck } = useDeckStore();
   const {
     mode,
@@ -183,7 +194,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
 
   useEffect(() => {
     if (soloMode && mode !== 'SOLO') {
-      const name = sessionStorage.getItem('dvht_display_name') || 'Kỳ Thủ';
+      const name = getEffectiveDisplayName();
       startSoloMatch(name, getActiveDeck());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -495,6 +506,15 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
       ? attackingCard
       : undefined;
 
+  const oppRoomPlayer = roomState?.players.find((p) => p.playerId === oppId);
+  const oppUsernameTag =
+    mode === 'SOLO'
+      ? 'Bot AI'
+      : oppRoomPlayer?.username
+        ? `@${oppRoomPlayer.username}`
+        : 'Khách';
+  const myUsernameTag = user?.username ? `@${user.username}` : 'Khách';
+
   return (
     <div className="relative h-screen w-screen overflow-hidden flex flex-col bg-[#090706] text-amber-50 select-none">
       {/* Top HUD Bar: Always visible Opponent HP Bar (also drop target for direct attack) + Turn Status */}
@@ -509,6 +529,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
         >
           <LpBar
             name={opp.displayName}
+            usernameTag={oppUsernameTag}
             lp={opp.lp}
             tone="opp"
             subText={`Bài trên tay: ${opp.hand.length} • Bộ bài: ${opp.deckCount}`}
@@ -1255,6 +1276,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
           <div className="relative z-20 px-3 py-1.5 bg-gradient-to-t from-black via-[#130d0a]/95 to-transparent border-t border-amber-500/20 flex items-center justify-between gap-3 shrink-0">
             <LpBar
               name={me.displayName}
+              usernameTag={myUsernameTag}
               lp={me.lp}
               tone="me"
               subText={`Bộ: ${me.deckCount} • Huyền Giới: ${me.extraDeckCount} • Triệu hồi: ${me.normalSummonsRemaining}`}
@@ -1369,7 +1391,7 @@ export function DuelArenaPage({ soloMode = false }: { soloMode?: boolean }) {
           if (mode === 'PVP') {
             requestRematch();
           } else {
-            const name = sessionStorage.getItem('dvht_display_name') || 'Kỳ Thủ';
+            const name = getEffectiveDisplayName();
             startSoloMatch(name, getActiveDeck());
           }
         }}

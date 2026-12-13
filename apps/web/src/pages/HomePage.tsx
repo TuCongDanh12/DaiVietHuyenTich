@@ -1,26 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Bot, Flame, Layers, MousePointerClick, PlusCircle, Shield, Swords, Users } from 'lucide-react';
+import {
+  BookOpen,
+  Bot,
+  Check,
+  Flame,
+  Layers,
+  LogIn,
+  LogOut,
+  MousePointerClick,
+  PlusCircle,
+  Shield,
+  ShieldCheck,
+  Swords,
+  Users,
+} from 'lucide-react';
 import { ALL_OFFICIAL_CARDS } from '@dvht/shared-engine';
 import { DongSonBackdrop } from '../components/DongSonBackdrop';
+import { AuthModal } from '../components/modals/AuthModal';
 import { HowToPlayModal } from '../components/modals/HowToPlayModal';
+import { useAuthStore } from '../stores/authStore';
 import { useDeckStore } from '../stores/deckStore';
+import { getSavedGuestName, saveGuestName } from '../utils/serverUrl';
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { getAllDecks, activeDeckId, setActiveDeckId } = useDeckStore();
+  const { user, logout, updateDisplayName, serverNotice, getEffectiveDisplayName } = useAuthStore();
+  const { getAllDecks, customDecks, activeDeckId, setActiveDeckId, syncStatus } = useDeckStore();
   const decks = getAllDecks();
 
-  const [displayName, setDisplayName] = useState(
-    () => sessionStorage.getItem('dvht_display_name') || 'Kỳ Thủ Đại Việt',
-  );
+  const [displayName, setDisplayName] = useState(() => getEffectiveDisplayName());
   const [joinCode, setJoinCode] = useState('');
   const [guideOpen, setGuideOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [nameSavedFlash, setNameSavedFlash] = useState(false);
+
+  useEffect(() => {
+    setDisplayName(user?.displayName ?? getSavedGuestName());
+  }, [user]);
 
   const saveName = (name: string) => {
-    const clean = name.trim() || 'Kỳ Thủ Đại Việt';
-    sessionStorage.setItem('dvht_display_name', clean);
-    return clean;
+    return saveGuestName(name);
   };
 
   const handleCreateRoom = () => {
@@ -62,36 +83,119 @@ export function HomePage() {
           </p>
         </header>
 
-        {/* Player Identity & Active Deck Quick Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#16100d]/90 border border-amber-500/25 backdrop-blur-md shadow-2xl">
-          <div>
-            <label className="block text-xs font-semibold text-amber-300/90 mb-1.5 uppercase tracking-wider">
-              Tên Kỳ Thủ Hiển Thị
-            </label>
-            <input
-              type="text"
-              maxLength={24}
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="Nhập tên của bạn..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-50 placeholder-amber-200/35 focus:outline-none focus:border-amber-400"
-            />
+        {/* Account Status & Player Identity Bar */}
+        <div className="p-4 rounded-2xl bg-[#16100d]/90 border border-amber-500/25 backdrop-blur-md shadow-2xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-500/15">
+            {user ? (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs font-bold text-emerald-200">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  {user.displayName} <span className="text-emerald-300/80 font-mono">(@{user.username})</span>
+                </span>
+                <span className="text-xs text-amber-200/75">
+                  Đã lưu <strong>{customDecks.length}</strong> bộ bài tự tạo ·{' '}
+                  {syncStatus === 'syncing'
+                    ? 'Đang đồng bộ...'
+                    : syncStatus === 'synced'
+                      ? 'Đã đồng bộ tài khoản'
+                      : 'Đã lưu trên trình duyệt'}
+                </span>
+              </div>
+            ) : (
+              <div className="text-xs text-amber-100/80">
+                <strong className="text-amber-300">Chế độ Khách:</strong> Đăng nhập tài khoản để lưu giữ bộ bài tự tạo và hiển thị danh tính <span className="font-mono text-emerald-300">@tài_khoản</span> khi đấu với đối thủ.
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 shrink-0">
+              {user ? (
+                <button
+                  onClick={logout}
+                  className="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/25 text-xs font-semibold text-amber-200 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" /> Đăng Xuất
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => {
+                      setAuthMode('login');
+                      setAuthOpen(true);
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow"
+                  >
+                    <LogIn className="w-3.5 h-3.5" /> Đăng Nhập / Đăng Ký
+                  </button>
+                </>
+              )}
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-semibold text-amber-300/90 mb-1.5 uppercase tracking-wider">
-              Bộ Bài Đang Chọn
-            </label>
-            <select
-              value={activeDeckId}
-              onChange={(e) => setActiveDeckId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-50 focus:outline-none focus:border-amber-400"
-            >
-              {decks.map((d) => (
-                <option key={d.id} value={d.id} className="bg-[#16100d]">
-                  {d.isStarter ? `[Mẫu] ${d.name}` : `[Cá nhân] ${d.name}`} ({d.mainDeck.length} lá)
-                </option>
-              ))}
-            </select>
+
+          {serverNotice && (
+            <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span>{serverNotice}</span>
+              <button
+                onClick={() => {
+                  setAuthMode('register');
+                  setAuthOpen(true);
+                }}
+                className="px-3 py-1 rounded-lg bg-amber-500 text-stone-950 font-bold text-xs cursor-pointer shrink-0"
+              >
+                Khôi Phục Lên Máy Chủ
+              </button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-amber-300/90 mb-1.5 uppercase tracking-wider">
+                Tên Kỳ Thủ Hiển Thị
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  maxLength={24}
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  onBlur={() => saveName(displayName)}
+                  placeholder="Nhập tên của bạn..."
+                  className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-50 placeholder-amber-200/35 focus:outline-none focus:border-amber-400"
+                />
+                {user && displayName.trim() !== user.displayName && (
+                  <button
+                    onClick={async () => {
+                      const ok = await updateDisplayName(displayName);
+                      if (ok) {
+                        setNameSavedFlash(true);
+                        setTimeout(() => setNameSavedFlash(false), 1800);
+                      }
+                    }}
+                    className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                  >
+                    <Check className="w-3.5 h-3.5" /> Lưu Tên
+                  </button>
+                )}
+                {nameSavedFlash && (
+                  <span className="self-center text-xs text-emerald-300 font-semibold">Đã lưu!</span>
+                )}
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-amber-300/90 mb-1.5 uppercase tracking-wider">
+                Bộ Bài Đang Chọn
+              </label>
+              <select
+                value={activeDeckId}
+                onChange={(e) => setActiveDeckId(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-50 focus:outline-none focus:border-amber-400"
+              >
+                {decks.map((d) => (
+                  <option key={d.id} value={d.id} className="bg-[#16100d]">
+                    {d.isStarter ? `[Mẫu] ${d.name}` : `[Tự Tạo] ${d.name}`} ({d.mainDeck.length} lá)
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -244,6 +348,12 @@ export function HomePage() {
       </div>
 
       <HowToPlayModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        initialMode={authMode}
+        prefillUsername={user?.username ?? ''}
+      />
     </div>
   );
 }

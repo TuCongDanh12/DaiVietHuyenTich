@@ -1,13 +1,19 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { initOfficialGameData } from '@dvht/shared-engine';
 import { DeckBuilderPage } from './pages/DeckBuilderPage';
 import { DuelArenaPage } from './pages/DuelArenaPage';
 import { HomePage } from './pages/HomePage';
 import { RoomLobbyPage } from './pages/RoomLobbyPage';
+import { useAuthStore } from './stores/authStore';
 
 initOfficialGameData();
 
 export function App() {
+  useEffect(() => {
+    void useAuthStore.getState().initAuth();
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>

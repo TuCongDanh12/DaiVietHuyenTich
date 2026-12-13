@@ -7,6 +7,7 @@ import {
   type ClientToServerEvents,
   type ServerToClientEvents,
 } from '@dvht/shared-engine';
+import { AccountStore } from './accountStore.js';
 import { MatchController } from './matchController.js';
 import { SocketRateLimiter } from './rateLimiter.js';
 import { RoomManager } from './roomManager.js';
@@ -14,6 +15,7 @@ import { RoomManager } from './roomManager.js';
 export interface ServerInstanceOptions {
   port?: number;
   corsOrigin?: string | string[];
+  inMemoryAccounts?: boolean;
   timings?: {
     turnTimeoutMs: number;
     maxTurnTotalMs: number;
@@ -37,8 +39,14 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
 
   const app = express();
   const corsOrigin = options.corsOrigin ?? parseCorsOrigin(process.env.CORS_ORIGIN);
-  app.use(cors({ origin: corsOrigin }));
-  app.use(express.json());
+  app.use(
+    cors({
+      origin: corsOrigin,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    }),
+  );
+  app.use(express.json({ limit: '1mb' }));
 
   const httpServer = http.createServer(app);
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
@@ -48,9 +56,15 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
     },
   });
 
+  const accountStore = new AccountStore({ inMemory: options.inMemoryAccounts });
   const roomManager = new RoomManager();
   const matchController = new MatchController(io, roomManager, options.timings);
   const rateLimiter = new SocketRateLimiter();
+
+  const extractBearer = (authHeader: string | undefined): string | undefined => {
+    if (!authHeader || !authHeader.startsWith('Bearer ')) return undefined;
+    return authHeader.slice(7).trim();
+  };
 
   app.get('/', (_req, res) => {
     res.json({ ok: true, service: 'dai-viet-huyen-tich-server', health: '/health' });
@@ -58,6 +72,115 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
 
   app.get('/health', (_req, res) => {
     res.json({ ok: true, service: 'dai-viet-huyen-tich-server', timestamp: Date.now() });
+  });
+
+  app.post('/api/auth/register', async (req, res) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const result = await accountStore.register({
+        username: typeof body.username === 'string' ? body.username : '',
+        password: typeof body.password === 'string' ? body.password : '',
+        displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
+        initialDecks: body.initialDecks,
+        activeDeckId: typeof body.activeDeckId === 'string' ? body.activeDeckId : null,
+      });
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error });
+        return;
+      }
+      res.status(201).json({
+        token: result.token,
+        user: accountStore.toPublicUser(result.account),
+        decks: result.account.decks,
+        activeDeckId: result.account.activeDeckId,
+      });
+    } catch {
+      res.status(500).json({ error: 'Lỗi máy chủ khi đăng ký tài khoản.' });
+    }
+  });
+
+  app.post('/api/auth/login', async (req, res) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const result = await accountStore.login({
+        username: typeof body.username === 'string' ? body.username : '',
+        password: typeof body.password === 'string' ? body.password : '',
+      });
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error });
+        return;
+      }
+      res.json({
+        token: result.token,
+        user: accountStore.toPublicUser(result.account),
+        decks: result.account.decks,
+        activeDeckId: result.account.activeDeckId,
+      });
+    } catch {
+      res.status(500).json({ error: 'Lỗi máy chủ khi đăng nhập.' });
+    }
+  });
+
+  app.get('/api/auth/me', async (req, res) => {
+    const verified = accountStore.verifyToken(extractBearer(req.headers.authorization));
+    if (!verified) {
+      res.status(401).json({ error: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.' });
+      return;
+    }
+    const account = await accountStore.getAccount(verified.username);
+    if (!account) {
+      res.status(404).json({ error: 'Không tìm thấy tài khoản trên máy chủ.', code: 'ACCOUNT_NOT_FOUND' });
+      return;
+    }
+    res.json({
+      user: accountStore.toPublicUser(account),
+      decks: account.decks,
+      activeDeckId: account.activeDeckId,
+    });
+  });
+
+  app.put('/api/auth/profile', async (req, res) => {
+    const verified = accountStore.verifyToken(extractBearer(req.headers.authorization));
+    if (!verified) {
+      res.status(401).json({ error: 'Phiên đăng nhập không hợp lệ.' });
+      return;
+    }
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const result = await accountStore.updateProfile(
+      verified.username,
+      typeof body.displayName === 'string' ? body.displayName : '',
+    );
+    if (!result.ok) {
+      res.status(result.status).json({ error: result.error });
+      return;
+    }
+    res.json({
+      token: result.token,
+      user: accountStore.toPublicUser(result.account),
+    });
+  });
+
+  app.put('/api/decks', async (req, res) => {
+    const verified = accountStore.verifyToken(extractBearer(req.headers.authorization));
+    if (!verified) {
+      res.status(401).json({ error: 'Phiên đăng nhập không hợp lệ.' });
+      return;
+    }
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const result = await accountStore.saveDecks(
+      verified.username,
+      body.decks,
+      typeof body.activeDeckId === 'string' || body.activeDeckId === null ? body.activeDeckId : undefined,
+    );
+    if (!result.ok) {
+      res.status(result.status).json({ error: result.error, code: result.status === 404 ? 'ACCOUNT_NOT_FOUND' : undefined });
+      return;
+    }
+    res.json({
+      ok: true,
+      decks: result.account.decks,
+      activeDeckId: result.account.activeDeckId,
+    });
   });
 
   io.on('connection', (socket) => {
@@ -71,7 +194,14 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
 
     socket.on('room:create', (payload) => {
       if (!checkRate()) return;
-      const { room, player } = roomManager.createRoom(socket.id, payload.displayName, payload.sessionToken);
+      const auth = accountStore.verifyToken(payload.authToken);
+      const effectiveName = auth?.displayName || payload.displayName;
+      const { room, player } = roomManager.createRoom(
+        socket.id,
+        effectiveName,
+        payload.sessionToken,
+        auth?.username,
+      );
       void socket.join(room.roomCode);
       socket.emit('room:joined', {
         roomCode: room.roomCode,
@@ -83,7 +213,15 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
 
     socket.on('room:join', (payload) => {
       if (!checkRate()) return;
-      const res = roomManager.joinRoom(socket.id, payload.roomCode, payload.displayName, payload.sessionToken);
+      const auth = accountStore.verifyToken(payload.authToken);
+      const effectiveName = auth?.displayName || payload.displayName;
+      const res = roomManager.joinRoom(
+        socket.id,
+        payload.roomCode,
+        effectiveName,
+        payload.sessionToken,
+        auth?.username,
+      );
       if (res.error || !res.room || !res.player) {
         socket.emit('room:error', { code: 'JOIN_FAILED', message: res.error ?? 'Không thể vào phòng.' });
         return;

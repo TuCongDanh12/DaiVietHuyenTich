@@ -15,6 +15,8 @@ import {
   type ServerToClientEvents,
   type VisualEvent,
 } from '@dvht/shared-engine';
+import { getServerUrl } from '../utils/serverUrl';
+import { useAuthStore } from './authStore';
 import { soundEngine } from '../audio/soundEngine';
 
 export interface ChatMessage {
@@ -32,13 +34,6 @@ function getOrCreateSessionToken(): string {
   const tok = `st_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
   sessionStorage.setItem('dvht_session_token', tok);
   return tok;
-}
-
-function getServerUrl(): string {
-  const envUrl = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_SERVER_URL;
-  if (envUrl && envUrl.trim()) return envUrl.trim().replace(/\/+$/, '');
-  // In dev/Vite proxy, empty string connects to same origin and proxies /socket.io to 3001
-  return '';
 }
 
 function playEventSound(ev: VisualEvent): void {
@@ -216,12 +211,13 @@ export const useMatchStore = create<MatchStore>((set, get) => {
       socket.on('connect', () => {
         set({ connected: true });
         const savedRoom = sessionStorage.getItem('dvht_room_code');
+        const authToken = useAuthStore.getState().token ?? undefined;
         if (targetCode === 'NEW') {
-          socket.emit('room:create', { displayName, sessionToken: token });
+          socket.emit('room:create', { displayName, sessionToken: token, authToken });
         } else if (savedRoom && savedRoom.toUpperCase() === targetCode.toUpperCase()) {
           socket.emit('room:reconnect', { roomCode: targetCode, sessionToken: token });
         } else {
-          socket.emit('room:join', { roomCode: targetCode, displayName, sessionToken: token });
+          socket.emit('room:join', { roomCode: targetCode, displayName, sessionToken: token, authToken });
         }
       });
 

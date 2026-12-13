@@ -5,6 +5,7 @@ import type { SanitizedGameState } from './gameState.js';
 export interface PublicRoomPlayer {
   playerId: string;
   displayName: string;
+  username?: string;
   ready: boolean;
   connected: boolean;
   hasDeck: boolean;
@@ -22,8 +23,8 @@ export interface PublicRoomState {
 }
 
 export interface ClientToServerEvents {
-  'room:create': (payload: { displayName: string; sessionToken: string }) => void;
-  'room:join': (payload: { roomCode: string; displayName: string; sessionToken: string }) => void;
+  'room:create': (payload: { displayName: string; sessionToken: string; authToken?: string }) => void;
+  'room:join': (payload: { roomCode: string; displayName: string; sessionToken: string; authToken?: string }) => void;
   'room:reconnect': (payload: { roomCode: string; sessionToken: string }) => void;
   'room:select_deck': (payload: { deckName: string; mainDeck: string[]; extraDeck: string[] }) => void;
   'room:toggle_ready': (payload: { ready: boolean }) => void;

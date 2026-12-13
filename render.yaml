@@ -7,5 +7,7 @@ services:
     startCommand: NODE_ENV=production npm run start --workspace=@dvht/server
     healthCheckPath: /health
     envVars:
+      - key: AUTH_SECRET
+        generateValue: true
       - key: CORS_ORIGIN
         value: "*"

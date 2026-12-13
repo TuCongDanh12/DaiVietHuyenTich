@@ -30,7 +30,10 @@ Repo đã có sẵn file `vercel.json`:
    - Value: URL Render vừa copy ở Bước 2 (ví dụ `https://dai-viet-huyen-tich-server.onrender.com`).
 4. Bấm **Deploy**.
 
-> **Mẹo:**
+> **Mẹo & Lưu tài khoản chéo thiết bị (tuỳ chọn, Free):**
 > - Nếu bạn dùng **Cloudflare Pages** thay cho Vercel, dùng Build Command `npm run build --workspace=@dvht/shared-engine && npm run build --workspace=@dvht/web`, Output Directory `apps/web/dist`, và biến môi trường `VITE_SERVER_URL`. File `apps/web/public/_redirects` đã được cấu hình sẵn.
 > - Sau khi có link Vercel, bạn có thể quay lại Render cập nhật `CORS_ORIGIN` đúng bằng link Vercel để bảo mật hơn.
-> - Trên gói Free của Render, server sẽ ngủ sau 15 phút không có người dùng (vào phòng online lần đầu chờ ~30–50s; còn chế độ `/solo` đánh với máy và `/deck-builder` chạy ngay lập tức trên trình duyệt).
+> - Trên gói Free của Render, server sẽ ngủ sau 15 phút không có người dùng (vào phòng online lần đầu chờ ~30–50s; còn chế độ `/solo` đánh với máy và `/deck-builder` chạy ngay lập tức trên trình duyệt, bộ bài tự tạo vẫn được lưu an toàn trong `localStorage` của trình duyệt).
+> - Nếu muốn lưu tài khoản & bộ bài vĩnh viễn chéo nhiều máy/điện thoại ngay cả khi Render ngủ, chỉ cần thêm **1 trong 2 cặp biến** miễn phí vào Environment Variables trên Render:
+>   - **Upstash Redis Free:** `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
+>   - **Hoặc Supabase Free** (tạo bảng `dvht_accounts(username text primary key, data jsonb, updated_at timestamptz)`): `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Copy, Send, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, Check, Copy, LogIn, Send, ShieldCheck, Users } from 'lucide-react';
 import { DongSonBackdrop } from '../components/DongSonBackdrop';
+import { AuthModal } from '../components/modals/AuthModal';
+import { useAuthStore } from '../stores/authStore';
 import { useDeckStore } from '../stores/deckStore';
 import { useMatchStore } from '../stores/matchStore';
+import { saveGuestName } from '../utils/serverUrl';
 import { DuelArenaPage } from './DuelArenaPage';
 
 export function RoomLobbyPage() {
@@ -25,14 +28,25 @@ export function RoomLobbyPage() {
     leavePvp,
   } = useMatchStore();
 
-  const [displayName, setDisplayName] = useState(
-    () => sessionStorage.getItem('dvht_display_name') || 'Kỳ Thủ Đại Việt',
-  );
+  const { user, getEffectiveDisplayName } = useAuthStore();
+  const [displayName, setDisplayName] = useState(() => getEffectiveDisplayName());
   const [nameConfirmed, setNameConfirmed] = useState(
-    () => Boolean(sessionStorage.getItem('dvht_display_name')) || code === 'NEW',
+    () =>
+      Boolean(user) ||
+      Boolean(localStorage.getItem('dvht_display_name')) ||
+      Boolean(sessionStorage.getItem('dvht_display_name')) ||
+      code === 'NEW',
   );
   const [chatInput, setChatInput] = useState('');
   const [copied, setCopied] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+
+  useEffect(() => {
+    if (user?.displayName) {
+      setDisplayName(user.displayName);
+      setNameConfirmed(true);
+    }
+  }, [user]);
 
   const decks = getAllDecks();
   const activeDeck = getActiveDeck();
@@ -104,7 +118,7 @@ export function RoomLobbyPage() {
             onChange={(e) => setDisplayName(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
-                sessionStorage.setItem('dvht_display_name', displayName.trim() || 'Kỳ Thủ');
+                saveGuestName(displayName);
                 setNameConfirmed(true);
               }
             }}
@@ -112,14 +126,21 @@ export function RoomLobbyPage() {
           />
           <button
             onClick={() => {
-              sessionStorage.setItem('dvht_display_name', displayName.trim() || 'Kỳ Thủ');
+              saveGuestName(displayName);
               setNameConfirmed(true);
             }}
             className="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-sm cursor-pointer"
           >
             Tham Gia Phòng
           </button>
+          <button
+            onClick={() => setAuthOpen(true)}
+            className="w-full py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/25 text-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <LogIn className="w-3.5 h-3.5" /> Hoặc Đăng Nhập Tài Khoản Để Lấy Bộ Bài Tự Tạo
+          </button>
         </div>
+        <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
       </div>
     );
   }
@@ -210,8 +231,18 @@ export function RoomLobbyPage() {
                     }`}
                   >
                     <div>
-                      <div className="font-bold text-sm text-amber-100">
-                        {p.displayName} {isMe && <span className="text-xs text-amber-400">(Bạn)</span>}
+                      <div className="font-bold text-sm text-amber-100 flex flex-wrap items-center gap-1.5">
+                        <span>{p.displayName}</span>
+                        {p.username ? (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-mono font-semibold text-emerald-300">
+                            @{p.username}
+                          </span>
+                        ) : (
+                          <span className="px-1.5 py-0.5 rounded bg-stone-800 text-[10px] text-amber-200/60">
+                            Khách
+                          </span>
+                        )}
+                        {isMe && <span className="text-xs text-amber-400">(Bạn)</span>}
                       </div>
                       <div className="text-xs text-amber-200/70">Bộ bài: {p.deckName ?? 'Chưa chọn'}</div>
                     </div>
