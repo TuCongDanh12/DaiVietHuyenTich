@@ -7,25 +7,28 @@ export function AuthModal({
   onClose,
   initialMode = 'login',
   prefillUsername = '',
+  prefillDisplayName = '',
 }: {
   open: boolean;
   onClose: () => void;
   initialMode?: 'login' | 'register';
   prefillUsername?: string;
+  prefillDisplayName?: string;
 }) {
   const { login, register, loading, error, clearError } = useAuthStore();
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [username, setUsername] = useState(prefillUsername);
-  const [displayName, setDisplayName] = useState('');
+  const [displayName, setDisplayName] = useState(prefillDisplayName);
   const [password, setPassword] = useState('');
 
   useEffect(() => {
     if (open) {
       setMode(initialMode);
       if (prefillUsername) setUsername(prefillUsername);
+      if (prefillDisplayName) setDisplayName(prefillDisplayName);
       clearError();
     }
-  }, [open, initialMode, prefillUsername, clearError]);
+  }, [open, initialMode, prefillUsername, prefillDisplayName, clearError]);
 
   if (!open) return null;
 

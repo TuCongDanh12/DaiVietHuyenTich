@@ -150,11 +150,25 @@ export function createGameServer(options: ServerInstanceOptions = {}) {
       return;
     }
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const result = await accountStore.updateProfile(
-      verified.username,
-      typeof body.displayName === 'string' ? body.displayName : '',
-    );
+    const rawName = typeof body.displayName === 'string' ? body.displayName : '';
+    const cleanName = rawName.trim().slice(0, 24);
+    if (cleanName.length < 2) {
+      res.status(400).json({ error: 'Tên hiển thị phải có ít nhất 2 ký tự.' });
+      return;
+    }
+
+    const result = await accountStore.updateProfile(verified.username, cleanName);
     if (!result.ok) {
+      // If Render ephemeral disk reset wiped the file record, still re-sign verified token with new displayName
+      if (result.status === 404) {
+        const nextToken = accountStore.signToken({ username: verified.username, displayName: cleanName });
+        res.json({
+          token: nextToken,
+          user: { username: verified.username, displayName: cleanName, createdAt: verified.iat },
+          ephemeral: true,
+        });
+        return;
+      }
       res.status(result.status).json({ error: result.error });
       return;
     }

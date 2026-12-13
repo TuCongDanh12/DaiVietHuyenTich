@@ -27,7 +27,8 @@ import { getSavedGuestName, saveGuestName } from '../utils/serverUrl';
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { user, logout, updateDisplayName, serverNotice, getEffectiveDisplayName } = useAuthStore();
+  const { user, logout, updateDisplayName, serverNotice, error: authError, clearError, getEffectiveDisplayName } =
+    useAuthStore();
   const { getAllDecks, customDecks, activeDeckId, setActiveDeckId, syncStatus } = useDeckStore();
   const decks = getAllDecks();
 
@@ -149,6 +150,15 @@ export function HomePage() {
             </div>
           )}
 
+          {authError && !authOpen && (
+            <div className="p-2.5 rounded-xl bg-rose-950/85 border border-rose-500/50 text-xs font-semibold text-rose-200 flex items-center justify-between gap-2">
+              <span>{authError}</span>
+              <button onClick={clearError} className="text-[11px] underline cursor-pointer">
+                Đóng
+              </button>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-amber-300/90 mb-1.5 uppercase tracking-wider">
@@ -161,6 +171,15 @@ export function HomePage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   onBlur={() => saveName(displayName)}
+                  onKeyDown={async (e) => {
+                    if (e.key === 'Enter' && user && displayName.trim() !== user.displayName) {
+                      const ok = await updateDisplayName(displayName);
+                      if (ok) {
+                        setNameSavedFlash(true);
+                        setTimeout(() => setNameSavedFlash(false), 1800);
+                      }
+                    }
+                  }}
                   placeholder="Nhập tên của bạn..."
                   className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-amber-50 placeholder-amber-200/35 focus:outline-none focus:border-amber-400"
                 />
@@ -390,6 +409,7 @@ export function HomePage() {
         onClose={() => setAuthOpen(false)}
         initialMode={authMode}
         prefillUsername={user?.username ?? ''}
+        prefillDisplayName={displayName}
       />
     </div>
   );
